@@ -10,6 +10,8 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
+import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.NotBlank;
 
 /**
  *
@@ -18,18 +20,22 @@ import jakarta.persistence.Table;
 @Entity
 @Table(name = "usuarios")
 public class Usuario {
-    
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private long id;
-    
-    @Column(nullable = false, unique = true)
+
+    @Column(nullable = false, unique = true, length = 45)
+    @NotBlank
+    @Email
     private String email;
-    
-    @Column(nullable = false, unique = true)
+
+    @Column(nullable = false, length = 255)
+    @NotBlank
     private String senha;
-    
-    @Column(nullable = false)
+
+    @Column(nullable = false, length = 30)
+    @NotBlank
     private String tipo;
 
     public Usuario() {
@@ -79,7 +85,5 @@ public class Usuario {
     public void setTipo(String tipo) {
         this.tipo = tipo;
     }
-    
-    
-    
+
 }

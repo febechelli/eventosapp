@@ -12,7 +12,9 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
+import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Pattern;
 import java.util.List;
 
 /**
@@ -22,33 +24,36 @@ import java.util.List;
 @Entity
 @Table(name = "patrocinadores")
 public class Patrocinador {
-    
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
-    
-    @Column(nullable = false, length = 50)
+
+    @Column(nullable = false, length = 45)
     @NotBlank
     private String nome;
-    
-    @Column(nullable = false, length = 50, unique = true)
+
+    @Column(nullable = false, length = 45, unique = true)
     @NotBlank
+    @Email
     private String email;
-    
+
     @Column(nullable = false, length = 11, unique = true)
     @NotBlank
+    @Pattern(regexp = "\\d{11}")
     private String telefone;
-    
-    @Column(nullable = false, length = 11, unique = true)
+
+    @Column(nullable = false, length = 14, unique = true)
     @NotBlank
+    @Pattern(regexp = "\\d{14}")
     private String cnpj;
-    
-    @Column(nullable = false, length = 50)
+
+    @Column(nullable = false, length = 45)
     @NotBlank
     private String responsavel;
-    
-      @OneToMany(mappedBy = "patrocinador")
-      @JsonManagedReference
+
+    @OneToMany(mappedBy = "patrocinador")
+    @JsonManagedReference
     private List<EventoPatrocinado> eventoPatrocinado;
 
     public Patrocinador() {
@@ -118,10 +123,10 @@ public class Patrocinador {
     public void setResponsavel(String responsavel) {
         this.responsavel = responsavel;
     }
-    
-     @Override
+
+    @Override
     public String toString() {
         return nome;
     }
-  
+
 }

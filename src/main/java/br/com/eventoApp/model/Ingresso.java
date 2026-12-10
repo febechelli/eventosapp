@@ -17,6 +17,7 @@ import jakarta.persistence.Table;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
+import java.math.BigDecimal;
 
 /**
  *
@@ -32,25 +33,19 @@ public class Ingresso {
 
     //nullable - configura no SQL  = NOT NULL
     //length - configura no SQL = VARCHAR(50)
-    @Column(nullable = false, length = 50)
-    //size - configura no JPA | Barra antes de chegar no banco
-    //NotBlank - mesma coisa e usado para STRING
-
-    //Importar dependencias do BEAN VALIDATION
-    @Size(max = 50)
+    @Column(nullable = false, length = 10)
     @NotBlank
     private String tipo;
 
-    @Column(nullable = false)
-    //Usado para não String
+    @Column(nullable = false, precision = 10, scale = 2)
     @NotNull
-    private Double valor;
+    private BigDecimal valor;
 
-    @Column(nullable = false)
+    @Column(nullable = false, length = 3)
     @NotBlank
     private String disponibilidade;
 
-    @Column(nullable = false)
+    @Column(nullable = false, length = 5)
     @NotBlank
     private String numero;
 
@@ -68,7 +63,7 @@ public class Ingresso {
     public Ingresso() {
     }
 
-    public Ingresso(Long id, String tipo, Double valor, String disponibilidade, String numero, Participante participante, Evento evento) {
+    public Ingresso(Long id, String tipo, BigDecimal valor, String disponibilidade, String numero, Participante participante, Evento evento) {
         this.id = id;
         this.tipo = tipo;
         this.valor = valor;
@@ -78,7 +73,7 @@ public class Ingresso {
         this.evento = evento;
     }
 
-    public Ingresso(String tipo, Double valor, String disponibilidade, String numero) {
+    public Ingresso(String tipo, BigDecimal valor, String disponibilidade, String numero) {
         this.tipo = tipo;
         this.valor = valor;
         this.disponibilidade = disponibilidade;
@@ -94,7 +89,7 @@ public class Ingresso {
         return tipo;
     }
 
-    public Double getValor() {
+    public BigDecimal getValor() {
         return valor;
     }
 
@@ -122,7 +117,7 @@ public class Ingresso {
         this.tipo = tipo;
     }
 
-    public void setValor(Double valor) {
+    public void setValor(BigDecimal valor) {
         this.valor = valor;
     }
 
@@ -141,7 +136,5 @@ public class Ingresso {
     public void setEvento(Evento evento) {
         this.evento = evento;
     }
-    
-    
 
 }

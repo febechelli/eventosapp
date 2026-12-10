@@ -13,7 +13,11 @@ import jakarta.persistence.Id;
 import jakarta.persistence.OneToMany;
 import jakarta.persistence.OneToOne;
 import jakarta.persistence.Table;
+import jakarta.validation.constraints.Future;
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Positive;
+import jakarta.validation.constraints.Size;
 
 import java.time.LocalDate;
 import java.util.List;
@@ -30,23 +34,28 @@ public class Evento {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(nullable = false, length = 50)
-
+    @Column(nullable = false, length = 45)
+    @Size(max = 45)
     private String nome;
 
-    @Column(nullable = false, length = 250)
+    @Column(nullable = false, length = 255)
     @NotBlank
+    @Size(max = 255)
     private String descricao;
 
-    @Column(nullable = false)
+    @Column(nullable = false, length = 45)
     @NotBlank
+    @Size(max = 45)
     private String local;
 
-    @Column(nullable = false, length = 8)
-    @NotBlank
-    private String capacidade;
+    @Column(nullable = false)
+    @NotNull
+    @Positive
+    private Integer capacidade;
 
     @Column(nullable = false)
+    @NotNull
+    @Future
     private LocalDate data;
 
     @OneToMany(mappedBy = "evento")
@@ -56,7 +65,7 @@ public class Evento {
     @OneToMany(mappedBy = "evento")
     @JsonManagedReference
     private List<Ingresso> ingresso;
-    
+
     @OneToMany(mappedBy = "evento")
     @JsonManagedReference
     private List<EventoPatrocinado> eventoPatrocinado;
@@ -64,7 +73,7 @@ public class Evento {
     public Evento() {
     }
 
-    public Evento(Long id, String nome, String descricao, String local, String capacidade, LocalDate data) {
+    public Evento(Long id, String nome, String descricao, String local, Integer capacidade, LocalDate data) {
         this.id = id;
         this.nome = nome;
         this.descricao = descricao;
@@ -73,7 +82,7 @@ public class Evento {
         this.data = data;
     }
 
-    public Evento(String nome, String descricao, String local, String capacidade, LocalDate data) {
+    public Evento(String nome, String descricao, String local, Integer capacidade, LocalDate data) {
         this.nome = nome;
         this.descricao = descricao;
         this.local = local;
@@ -97,7 +106,7 @@ public class Evento {
         return local;
     }
 
-    public String getCapacidade() {
+    public Integer getCapacidade() {
         return capacidade;
     }
 
@@ -108,8 +117,6 @@ public class Evento {
     public List<Equipe> getEquipe() {
         return equipe;
     }
-    
-    
 
     public void setId(Long id) {
         this.id = id;
@@ -127,17 +134,17 @@ public class Evento {
         this.local = local;
     }
 
-    public void setCapacidade(String capacidade) {
+    public void setCapacidade(Integer capacidade) {
         this.capacidade = capacidade;
     }
 
     public void setData(LocalDate data) {
         this.data = data;
     }
-   @Override
+
+    @Override
     public String toString() {
         return nome;
     }
-    
-    
+
 }

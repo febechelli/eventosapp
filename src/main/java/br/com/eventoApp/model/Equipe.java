@@ -31,7 +31,7 @@ public class Equipe {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(name = "nome", nullable = false, length = 50, unique = true)
+    @Column(nullable = false, length = 15)
     @Size(max = 50)
     private String nome;
 

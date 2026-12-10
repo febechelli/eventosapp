@@ -5,6 +5,7 @@
 package br.com.eventoApp.model;
 
 import com.fasterxml.jackson.annotation.JsonBackReference;
+import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
@@ -13,6 +14,7 @@ import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToMany;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
+import java.math.BigDecimal;
 
 /**
  *
@@ -26,7 +28,8 @@ public class EventoPatrocinado {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private long id;
     
-    private double valor;
+    @Column(nullable = false, precision = 10, scale = 2)
+    private BigDecimal valor;
     
     @ManyToOne
     @JoinColumn(name = "eventos_id")
@@ -42,7 +45,7 @@ public class EventoPatrocinado {
     }
     
 
-    public EventoPatrocinado(double valor, Evento evento, Patrocinador patrocinador) {
+    public EventoPatrocinado(BigDecimal valor, Evento evento, Patrocinador patrocinador) {
         this.valor = valor;
         this.evento = evento;
         this.patrocinador = patrocinador;
@@ -52,7 +55,7 @@ public class EventoPatrocinado {
         return id;
     }
 
-    public double getValor() {
+    public BigDecimal getValor() {
         return valor;
     }
 
@@ -64,7 +67,7 @@ public class EventoPatrocinado {
         return patrocinador;
     }
 
-    public void setValor(double valor) {
+    public void setValor(BigDecimal valor) {
         this.valor = valor;
     }
 

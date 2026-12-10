@@ -15,6 +15,10 @@ import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Past;
+import jakarta.validation.constraints.Pattern;
+import jakarta.validation.constraints.Size;
 import java.time.LocalDate;
 
 /**
@@ -24,35 +28,40 @@ import java.time.LocalDate;
 @Entity
 @Table(name = "funcionarios")
 public class Funcionario {
-    
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
-    
-    @Column(nullable = false, length = 50)
+
+    @Column(nullable = false, length = 45)
     @NotBlank
+    @Size(max = 45)
     private String nome;
-    
-    @Column(nullable = false, length = 100, unique = true)
+
+    @Column(nullable = false, length = 45, unique = true)
     @NotBlank
     @Email
     private String email;
-    
+
     @Column(nullable = false, length = 11, unique = true)
     @NotBlank
+    @Pattern(regexp = "\\d{11}")
     private String telefone;
-    
+
     @Column(nullable = false, length = 11, unique = true)
     @NotBlank
+    @Pattern(regexp = "\\d{11}")
     private String cpf;
-    
+
     @Column(nullable = false)
+    @NotNull
+    @Past
     private LocalDate nascimento;
-    
-    @Column(nullable = false, length = 50)
+
+    @Column(nullable = false, length = 10)
     @NotBlank
     private String setor;
-    
+
     @ManyToOne
     @JoinColumn(name = "equipes_id")
     @JsonBackReference
@@ -78,7 +87,7 @@ public class Funcionario {
         this.cpf = cpf;
         this.nascimento = nascimento;
         this.setor = setor;
-        
+
     }
 
     public Long getId() {
@@ -144,7 +153,5 @@ public class Funcionario {
     public void setEquipe(Equipe equipe) {
         this.equipe = equipe;
     }
-    
-    
-    
+
 }
