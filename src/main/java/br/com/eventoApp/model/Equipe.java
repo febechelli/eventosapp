@@ -18,6 +18,8 @@ import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
 import jakarta.validation.constraints.Size;
 import java.util.List;
+import lombok.Getter;
+import lombok.Setter;
 
 /**
  *
@@ -25,6 +27,8 @@ import java.util.List;
  */
 @Entity
 @Table(name = "equipes")
+@Getter
+@Setter
 public class Equipe {
 
     @Id
@@ -58,30 +62,6 @@ public class Equipe {
        
     }
 
-    public Long getId() {
-        return id;
-    }
-
-    public String getNome() {
-        return nome;
-    }
-
-    public Evento getEvento() {
-        return evento;
-    }
-
-    public void setId(Long id) {
-        this.id = id;
-    }
-
-    public void setNome(String nome) {
-        this.nome = nome;
-    }
-
-    public void setEvento(Evento evento) {
-        this.evento = evento;
-    }
-    
    @Override
     public String toString() {
         return nome;

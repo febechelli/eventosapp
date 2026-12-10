@@ -6,7 +6,7 @@ package br.com.eventoApp.service;
 
 
 import br.com.eventoApp.repository.ParticipanteRepository;
-import org.springframework.beans.factory.annotation.Autowired;
+import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
 /**
@@ -14,9 +14,10 @@ import org.springframework.stereotype.Service;
  * @author Felipe
  */
 @Service
+@RequiredArgsConstructor
 public class ParticipanteService {
     
-    @Autowired
-    private ParticipanteRepository partiRepo;
+    
+    private final ParticipanteRepository participanteRepo;
     
 }

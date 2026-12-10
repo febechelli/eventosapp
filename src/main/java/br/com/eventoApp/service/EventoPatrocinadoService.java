@@ -5,9 +5,8 @@
 package br.com.eventoApp.service;
 
 
-import br.com.eventoApp.model.EventoPatrocinado;
 import br.com.eventoApp.repository.EventoPatrocinadoRepository;
-import org.springframework.beans.factory.annotation.Autowired;
+import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
 /**
@@ -15,9 +14,10 @@ import org.springframework.stereotype.Service;
  * @author Felipe
  */
 @Service
+@RequiredArgsConstructor
 public class EventoPatrocinadoService {
     
-    @Autowired
-    private EventoPatrocinadoRepository epRepo;
+   
+    private final EventoPatrocinadoRepository epRepo;
     
 }
