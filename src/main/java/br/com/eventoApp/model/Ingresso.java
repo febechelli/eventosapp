@@ -4,6 +4,7 @@
  */
 package br.com.eventoApp.model;
 
+import com.fasterxml.jackson.annotation.JsonBackReference;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.FetchType;
@@ -55,10 +56,12 @@ public class Ingresso {
 
     @ManyToOne
     @JoinColumn(name = "participantes_id")
+    @JsonBackReference
     private Participante participante;
 
     @ManyToOne
     @JoinColumn(name = "eventos_id")
+    @JsonBackReference
     @NotNull
     private Evento evento;
 

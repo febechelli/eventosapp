@@ -4,6 +4,7 @@
  */
 package br.com.eventoApp.model;
 
+import com.fasterxml.jackson.annotation.JsonManagedReference;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -47,6 +48,7 @@ public class Patrocinador {
     private String responsavel;
     
       @OneToMany(mappedBy = "patrocinador")
+      @JsonManagedReference
     private List<EventoPatrocinado> eventoPatrocinado;
 
     public Patrocinador() {

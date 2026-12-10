@@ -4,6 +4,7 @@
  */
 package br.com.eventoApp.model;
 
+import com.fasterxml.jackson.annotation.JsonManagedReference;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -47,6 +48,7 @@ public class Participante {
     private LocalDate nascimento;
     
     @OneToMany(mappedBy = "participante")
+    @JsonManagedReference
     private List<Ingresso> ingresso;
    
     

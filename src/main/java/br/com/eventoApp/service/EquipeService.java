@@ -6,11 +6,13 @@ package br.com.eventoApp.service;
 
 import br.com.eventoApp.repository.EquipeRepository;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
 
 /**
  *
  * @author Felipe
  */
+@Service
 public class EquipeService {
     
     @Autowired

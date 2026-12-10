@@ -6,11 +6,13 @@ package br.com.eventoApp.repository;
 
 import br.com.eventoApp.model.Participante;
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.stereotype.Repository;
 
 /**
  *
  * @author Felipe
  */
+@Repository
 public interface ParticipanteRepository extends JpaRepository<Participante, Long> {
     
 }

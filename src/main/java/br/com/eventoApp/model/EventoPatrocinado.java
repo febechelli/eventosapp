@@ -4,6 +4,7 @@
  */
 package br.com.eventoApp.model;
 
+import com.fasterxml.jackson.annotation.JsonBackReference;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
@@ -29,10 +30,12 @@ public class EventoPatrocinado {
     
     @ManyToOne
     @JoinColumn(name = "eventos_id")
+    @JsonBackReference
     private Evento evento;
     
     @ManyToOne
     @JoinColumn(name = "patrocinadores_id")
+    @JsonBackReference
     private Patrocinador patrocinador;
 
     public EventoPatrocinado() {

@@ -4,6 +4,7 @@
  */
 package br.com.eventoApp.model;
 
+import com.fasterxml.jackson.annotation.JsonBackReference;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -54,6 +55,7 @@ public class Funcionario {
     
     @ManyToOne
     @JoinColumn(name = "equipes_id")
+    @JsonBackReference
     private Equipe equipe;
 
     public Funcionario() {

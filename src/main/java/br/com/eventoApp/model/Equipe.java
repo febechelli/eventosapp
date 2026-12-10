@@ -5,6 +5,8 @@
 package br.com.eventoApp.model;
 
 import br.com.eventoApp.EventoAppApplication;
+import com.fasterxml.jackson.annotation.JsonBackReference;
+import com.fasterxml.jackson.annotation.JsonManagedReference;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -35,9 +37,11 @@ public class Equipe {
 
     @ManyToOne
     @JoinColumn(name = "eventos_id")
+    @JsonBackReference
     private Evento evento;
     
     @OneToMany(mappedBy = "equipe")
+    @JsonManagedReference
     private List<Funcionario> funcionario;
     
     public Equipe() {
