@@ -1,3 +1,4 @@
+
 /* =====================================
    CONFIGURAÇÕES GERAIS
 ===================================== */
@@ -6,18 +7,23 @@
     margin: 0;
     padding: 0;
     box-sizing: border-box;
+    text-align: center;
 }
 
 html {
     scroll-behavior: smooth;
+        min-height: 100%;
 }
 
 body {
     font-family: Arial, Helvetica, sans-serif;
-    background: #f1f3f2;
+    background: #edf1ef;
     color: #343b40;
     line-height: 1.6;
+
     min-height: 100vh;
+    display: flex;
+    flex-direction: column;
 }
 
 
@@ -28,15 +34,15 @@ body {
 header {
     background: #344e58;
     color: #f5f5f0;
-    padding: 25px;
+    padding: 22px;
     text-align: center;
     box-shadow: 0 4px 15px rgba(0, 0, 0, 0.12);
 }
 
 header h1 {
-    font-size: 1.8rem;
+    color: #ffffff;
+    font-size: 1.7rem;
     font-weight: 600;
-    letter-spacing: 0.5px;
 }
 
 header p {
@@ -46,32 +52,35 @@ header p {
 
 
 /* =====================================
-   NAVEGAÇÃO
+   MENU DE NAVEGAÇÃO
 ===================================== */
 
 nav {
     display: flex;
     justify-content: center;
     align-items: center;
+    flex-direction: row;
     flex-wrap: wrap;
     gap: 10px;
-    padding: 15px;
+    padding: 14px;
     background: #ffffff;
     box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
 }
 
-nav a {
-    color: #52676c;
-    text-decoration: none;
+nav button {
+    margin: 0;
+    min-width: auto;
     padding: 9px 16px;
-    border-radius: 8px;
-    transition: 0.3s ease;
-    font-weight: 500;
+    background: transparent;
+    color: #52676c;
+    border: 1px solid transparent;
 }
 
-nav a:hover {
+nav button:hover {
     background: #e5eeeb;
     color: #344e58;
+    box-shadow: none;
+    transform: none;
 }
 
 
@@ -80,32 +89,23 @@ nav a:hover {
 ===================================== */
 
 main {
-    width: min(1100px, 92%);
+    width: min(1100px, 94%);
     margin: 35px auto;
+    flex: 1;
 }
 
-section {
+#conteudo {
     background: #ffffff;
-    padding: 25px;
-    margin-bottom: 25px;
+    padding: 30px;
+    border: 1px solid #e1e8e4;
     border-radius: 14px;
-    box-shadow: 0 5px 20px rgba(44, 62, 70, 0.06);
-    border: 1px solid #e8ecea;
+    box-shadow: 0 5px 20px rgba(44, 62, 70, 0.07);
 }
 
-article {
-    background: #f7f9f8;
-    padding: 20px;
-    margin: 15px 0;
-    border-radius: 10px;
-    border: 1px solid #e5eae7;
-    transition: 0.3s ease;
-}
 
-article:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 8px 20px rgba(44, 62, 70, 0.08);
-}
+/* =====================================
+   TÍTULOS E TEXTOS
+===================================== */
 
 h1, h2, h3, h4 {
     color: #344e58;
@@ -115,10 +115,16 @@ h1, h2, h3, h4 {
 
 h2 {
     font-size: 1.5rem;
+    text-align: center;
+    margin-bottom: 25px;
 }
 
 h3 {
     font-size: 1.2rem;
+}
+
+h4 {
+    font-size: 0.95rem;
 }
 
 p {
@@ -127,76 +133,20 @@ p {
 
 
 /* =====================================
-   LINKS
-===================================== */
-
-a {
-    color: #527d79;
-    transition: 0.2s ease;
-}
-
-a:hover {
-    color: #344e58;
-}
-
-
-/* =====================================
-   FORMULÁRIOS
-===================================== */
-
-form {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-}
-
-label {
-    font-weight: 600;
-    color: #52676c;
-}
-
-input,
-select,
-textarea {
-    width: 100%;
-    padding: 12px 14px;
-    border: 1px solid #d9e1de;
-    border-radius: 8px;
-    background: #fafcfb;
-    color: #343b40;
-    font-family: inherit;
-    font-size: 0.95rem;
-    outline: none;
-    transition: 0.25s ease;
-}
-
-input:focus,
-select:focus,
-textarea:focus {
-    border-color: #719d94;
-    background: #ffffff;
-    box-shadow: 0 0 0 3px rgba(113, 157, 148, 0.15);
-}
-
-textarea {
-    min-height: 120px;
-    resize: vertical;
-}
-
-
-/* =====================================
-   BOTÕES
+   BOTÕES GERAIS
 ===================================== */
 
 button,
 input[type="submit"] {
     width: fit-content;
-    padding: 11px 20px;
+    min-width: 120px;
+    padding: 10px 18px;
+    margin-top: 10px;
     border: none;
-    border-radius: 8px;
+    border-radius: 7px;
     background: #527d79;
     color: #ffffff;
-    font-size: 0.95rem;
+    font-size: 0.9rem;
     font-weight: 600;
     cursor: pointer;
     transition: 0.25s ease;
@@ -215,16 +165,129 @@ button:active {
 
 
 /* =====================================
+   MENU DE CADASTROS
+===================================== */
+
+#botoesCadastro {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    max-width: 350px;
+    margin: 0 auto;
+}
+
+#botoesCadastro h2 {
+    width: 100%;
+}
+
+#botoesCadastro button {
+    width: 100%;
+    margin: 0;
+}
+
+
+/* =====================================
+   FORMULÁRIOS
+===================================== */
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: 100%;
+    max-width: 460px;
+    margin: 20px auto;
+}
+
+label {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #52676c;
+}
+
+input,
+select,
+textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #d9e1de;
+    border-radius: 7px;
+    background: #fafcfb;
+    color: #343b40;
+    font-family: inherit;
+    font-size: 0.9rem;
+    outline: none;
+    transition: 0.25s ease;
+}
+
+input,
+select {
+    min-height: 40px;
+}
+
+textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: #719d94;
+    background: #ffffff;
+    box-shadow: 0 0 0 3px rgba(113, 157, 148, 0.15);
+}
+
+form button {
+    align-self: center;
+    margin-top: 12px;
+}
+
+
+/* =====================================
+   PESQUISAS E CONSULTAS
+===================================== */
+
+form:has(select[name="opcao"]) {
+    max-width: 850px;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1.5fr auto;
+    align-items: center;
+    gap: 10px;
+}
+
+form:has(select[name="opcao"]) button {
+    margin: 0;
+}
+
+form:has(input[name="ingresso"]) {
+    max-width: 650px;
+    display: grid;
+    grid-template-columns: 1fr 1fr auto;
+    align-items: center;
+    gap: 10px;
+}
+
+form:has(input[name="ingresso"]) button {
+    margin: 0;
+}
+
+
+/* =====================================
    TABELAS
 ===================================== */
 
 table {
     width: 100%;
-    border-collapse: collapse;
-    margin: 20px 0;
+    border-collapse: separate;
+    border-spacing: 0;
+    margin: 25px 0;
     background: #ffffff;
+    border: 1px solid #e1e8e4;
     border-radius: 10px;
     overflow: hidden;
+    font-size: 0.9rem;
 }
 
 thead {
@@ -232,19 +295,24 @@ thead {
     color: #ffffff;
 }
 
-th,
-td {
+th {
+    color: #ffffff;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+th, td {
     padding: 13px 15px;
     text-align: left;
     border-bottom: 1px solid #e9eeeb;
 }
 
-tbody tr {
-    transition: 0.2s ease;
+tbody tr:nth-child(even) {
+    background: #f6f9f7;
 }
 
 tbody tr:hover {
-    background: #f0f5f2;
+    background: #eaf2ee;
 }
 
 tbody tr:last-child td {
@@ -253,17 +321,53 @@ tbody tr:last-child td {
 
 
 /* =====================================
-   LISTAS
+   PAINEL DE GESTÃO DE INGRESSOS
 ===================================== */
 
-ul,
-ol {
-    padding-left: 25px;
-    margin: 12px 0;
+#conteudo section {
+    margin: 25px 0;
+    padding: 22px;
+    background: #f7f9f8;
+    border: 1px solid #e5eae7;
+    border-radius: 12px;
 }
 
-li {
-    margin-bottom: 7px;
+#conteudo section h3 {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+#conteudo article {
+    display: inline-flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    vertical-align: top;
+    width: calc(33.33% - 14px);
+    min-height: 125px;
+    padding: 18px 12px;
+    margin: 5px;
+    background: #ffffff;
+    border: 1px solid #e1e8e4;
+    border-radius: 10px;
+    text-align: center;
+    transition: 0.25s ease;
+}
+
+#conteudo article:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 7px 18px rgba(44, 62, 70, 0.08);
+}
+
+#conteudo article h4 {
+    margin-bottom: 10px;
+}
+
+#conteudo article p {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #527d79;
+    margin: 0;
 }
 
 
@@ -303,7 +407,7 @@ footer {
     background: #344e58;
     color: #d5dfdc;
     text-align: center;
-    padding: 25px;
+    padding: 22px;
     margin-top: 40px;
 }
 
@@ -319,7 +423,7 @@ footer p {
 @media (max-width: 768px) {
 
     header {
-        padding: 20px 15px;
+        padding: 18px 15px;
     }
 
     header h1 {
@@ -328,12 +432,11 @@ footer p {
 
     nav {
         gap: 5px;
-        padding: 10px;
     }
 
-    nav a {
+    nav button {
         padding: 8px 11px;
-        font-size: 0.9rem;
+        font-size: 0.85rem;
     }
 
     main {
@@ -341,23 +444,24 @@ footer p {
         margin: 20px auto;
     }
 
-    section {
-        padding: 18px;
+    #conteudo {
+        padding: 20px;
     }
 
-    article {
-        padding: 15px;
+    form:has(select[name="opcao"]),
+    form:has(input[name="ingresso"]) {
+        display: flex;
+        flex-direction: column;
+    }
+
+    #conteudo article {
+        width: calc(50% - 14px);
     }
 
     table {
         display: block;
         overflow-x: auto;
         white-space: nowrap;
-    }
-
-    button,
-    input[type="submit"] {
-        max-width: 100%;
     }
 }
 
@@ -372,18 +476,25 @@ footer p {
         flex-direction: column;
     }
 
-    nav a {
+    nav button {
         width: 100%;
-        text-align: center;
     }
 
-    section {
+    #conteudo {
         padding: 15px;
-        border-radius: 10px;
     }
 
     h2 {
         font-size: 1.3rem;
+    }
+
+    #conteudo article {
+        width: 100%;
+        margin: 5px 0;
+    }
+
+    form {
+        max-width: 100%;
     }
 
     input,
@@ -392,8 +503,8 @@ footer p {
         font-size: 16px;
     }
 
-    button,
-    input[type="submit"] {
+    form button,
+    #conteudo > button {
         width: 100%;
     }
 }
