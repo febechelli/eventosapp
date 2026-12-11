@@ -20,6 +20,10 @@ import jakarta.validation.constraints.Size;
 
 import java.time.LocalDate;
 import java.util.List;
+import lombok.AllArgsConstructor;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
 
 /**
  *
@@ -27,6 +31,10 @@ import java.util.List;
  */
 @Entity
 @Table(name = "eventos")
+@Getter
+@Setter
+@NoArgsConstructor
+@AllArgsConstructor
 public class Evento {
 
     @Id
@@ -69,75 +77,11 @@ public class Evento {
     @JsonManagedReference
     private List<EventoPatrocinado> eventoPatrocinado;
 
-    public Evento() {
-    }
-
-    public Evento(Long id, String nome, String descricao, String local, Integer capacidade, LocalDate data) {
-        this.id = id;
-        this.nome = nome;
-        this.descricao = descricao;
-        this.local = local;
-        this.capacidade = capacidade;
-        this.data = data;
-    }
-
     public Evento(String nome, String descricao, String local, Integer capacidade, LocalDate data) {
         this.nome = nome;
         this.descricao = descricao;
         this.local = local;
         this.capacidade = capacidade;
-        this.data = data;
-    }
-
-    public Long getId() {
-        return id;
-    }
-
-    public String getNome() {
-        return nome;
-    }
-
-    public String getDescricao() {
-        return descricao;
-    }
-
-    public String getLocal() {
-        return local;
-    }
-
-    public Integer getCapacidade() {
-        return capacidade;
-    }
-
-    public LocalDate getData() {
-        return data;
-    }
-
-    public List<Equipe> getEquipe() {
-        return equipe;
-    }
-
-    public void setId(Long id) {
-        this.id = id;
-    }
-
-    public void setNome(String nome) {
-        this.nome = nome;
-    }
-
-    public void setDescricao(String descricao) {
-        this.descricao = descricao;
-    }
-
-    public void setLocal(String local) {
-        this.local = local;
-    }
-
-    public void setCapacidade(Integer capacidade) {
-        this.capacidade = capacidade;
-    }
-
-    public void setData(LocalDate data) {
         this.data = data;
     }
 

@@ -5,6 +5,7 @@
 package br.com.eventoApp.controller;
 
 
+import br.com.eventoApp.service.UsuarioService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
@@ -18,5 +19,5 @@ import org.springframework.web.bind.annotation.RestController;
 @RequiredArgsConstructor
 public class UsuarioController {
     
-    private final UsuarioController usuarioController;
+    private final UsuarioService usuarioService;
 }

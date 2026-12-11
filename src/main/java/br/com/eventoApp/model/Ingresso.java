@@ -7,7 +7,6 @@ package br.com.eventoApp.model;
 import com.fasterxml.jackson.annotation.JsonBackReference;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
-import jakarta.persistence.FetchType;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
@@ -16,8 +15,11 @@ import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
-import jakarta.validation.constraints.Size;
 import java.math.BigDecimal;
+import lombok.AllArgsConstructor;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
 
 /**
  *
@@ -25,14 +27,16 @@ import java.math.BigDecimal;
  */
 @Entity
 @Table(name = "ingressos")
+@Getter
+@Setter
+@NoArgsConstructor
+@AllArgsConstructor
 public class Ingresso {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    //nullable - configura no SQL  = NOT NULL
-    //length - configura no SQL = VARCHAR(50)
     @Column(nullable = false, length = 10)
     @NotBlank
     private String tipo;
@@ -60,19 +64,6 @@ public class Ingresso {
     @NotNull
     private Evento evento;
 
-    public Ingresso() {
-    }
-
-    public Ingresso(Long id, String tipo, BigDecimal valor, String disponibilidade, String numero, Participante participante, Evento evento) {
-        this.id = id;
-        this.tipo = tipo;
-        this.valor = valor;
-        this.disponibilidade = disponibilidade;
-        this.numero = numero;
-        this.participante = participante;
-        this.evento = evento;
-    }
-
     public Ingresso(String tipo, BigDecimal valor, String disponibilidade, String numero) {
         this.tipo = tipo;
         this.valor = valor;
@@ -80,61 +71,4 @@ public class Ingresso {
         this.numero = numero;
 
     }
-
-    public Long getId() {
-        return id;
-    }
-
-    public String getTipo() {
-        return tipo;
-    }
-
-    public BigDecimal getValor() {
-        return valor;
-    }
-
-    public String getDisponibilidade() {
-        return disponibilidade;
-    }
-
-    public String getNumero() {
-        return numero;
-    }
-
-    public Participante getParticipante() {
-        return participante;
-    }
-
-    public Evento getEvento() {
-        return evento;
-    }
-
-    public void setId(Long id) {
-        this.id = id;
-    }
-
-    public void setTipo(String tipo) {
-        this.tipo = tipo;
-    }
-
-    public void setValor(BigDecimal valor) {
-        this.valor = valor;
-    }
-
-    public void setDisponibilidade(String disponibilidade) {
-        this.disponibilidade = disponibilidade;
-    }
-
-    public void setNumero(String numero) {
-        this.numero = numero;
-    }
-
-    public void setParticipante(Participante participante) {
-        this.participante = participante;
-    }
-
-    public void setEvento(Evento evento) {
-        this.evento = evento;
-    }
-
 }

@@ -15,6 +15,10 @@ import jakarta.persistence.ManyToMany;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 import java.math.BigDecimal;
+import lombok.AllArgsConstructor;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
 
 /**
  *
@@ -22,6 +26,10 @@ import java.math.BigDecimal;
  */
 @Entity
 @Table(name = "eventos_patrocinadores")
+@Getter
+@Setter
+@NoArgsConstructor
+@AllArgsConstructor
 public class EventoPatrocinado {
     
     @Id
@@ -41,46 +49,11 @@ public class EventoPatrocinado {
     @JsonBackReference
     private Patrocinador patrocinador;
 
-    public EventoPatrocinado() {
-    }
-    
 
     public EventoPatrocinado(BigDecimal valor, Evento evento, Patrocinador patrocinador) {
         this.valor = valor;
         this.evento = evento;
         this.patrocinador = patrocinador;
     }
-
-    public long getId() {
-        return id;
-    }
-
-    public BigDecimal getValor() {
-        return valor;
-    }
-
-    public Evento getEvento() {
-        return evento;
-    }
-
-    public Patrocinador getPatrocinador() {
-        return patrocinador;
-    }
-
-    public void setValor(BigDecimal valor) {
-        this.valor = valor;
-    }
-
-    public void setEvento(Evento evento) {
-        this.evento = evento;
-    }
-
-    public void setPatrocinador(Patrocinador patrocinador) {
-        this.patrocinador = patrocinador;
-    }
-    
   
-    
-    
-    
 }

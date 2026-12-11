@@ -4,7 +4,6 @@
  */
 package br.com.eventoApp.model;
 
-import br.com.eventoApp.EventoAppApplication;
 import com.fasterxml.jackson.annotation.JsonBackReference;
 import com.fasterxml.jackson.annotation.JsonManagedReference;
 import jakarta.persistence.Column;
@@ -18,7 +17,9 @@ import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
 import jakarta.validation.constraints.Size;
 import java.util.List;
+import lombok.AllArgsConstructor;
 import lombok.Getter;
+import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 /**
@@ -29,6 +30,8 @@ import lombok.Setter;
 @Table(name = "equipes")
 @Getter
 @Setter
+@NoArgsConstructor
+@AllArgsConstructor
 public class Equipe {
 
     @Id
@@ -47,15 +50,7 @@ public class Equipe {
     @OneToMany(mappedBy = "equipe")
     @JsonManagedReference
     private List<Funcionario> funcionario;
-    
-    public Equipe() {
-    }
-
-    public Equipe(Long id, String nome) {
-        this.id = id;
-        this.nome = nome;
-
-    }
+   
 
     public Equipe(String nome) {
         this.nome = nome;

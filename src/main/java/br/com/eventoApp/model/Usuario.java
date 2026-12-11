@@ -12,6 +12,10 @@ import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
+import lombok.AllArgsConstructor;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
 
 /**
  *
@@ -19,6 +23,10 @@ import jakarta.validation.constraints.NotBlank;
  */
 @Entity
 @Table(name = "usuarios")
+@Getter
+@Setter
+@NoArgsConstructor
+@AllArgsConstructor
 public class Usuario {
 
     @Id
@@ -38,52 +46,9 @@ public class Usuario {
     @NotBlank
     private String tipo;
 
-    public Usuario() {
-    }
-
-    public Usuario(long id, String email, String senha, String tipo) {
-        this.id = id;
-        this.email = email;
-        this.senha = senha;
-        this.tipo = tipo;
-    }
-
     public Usuario(String email, String senha, String tipo) {
         this.email = email;
         this.senha = senha;
         this.tipo = tipo;
     }
-
-    public long getId() {
-        return id;
-    }
-
-    public String getEmail() {
-        return email;
-    }
-
-    public String getSenha() {
-        return senha;
-    }
-
-    public String getTipo() {
-        return tipo;
-    }
-
-    public void setId(long id) {
-        this.id = id;
-    }
-
-    public void setEmail(String email) {
-        this.email = email;
-    }
-
-    public void setSenha(String senha) {
-        this.senha = senha;
-    }
-
-    public void setTipo(String tipo) {
-        this.tipo = tipo;
-    }
-
 }

@@ -17,7 +17,7 @@ import org.springframework.web.bind.annotation.RestController;
 @RestController
 @RequestMapping("/evento_patrocinado")
 @RequiredArgsConstructor
-public class EventoPatrocinado {
+public class EventoPatrocinadoController {
     
     private final EventoPatrocinadoService eventoService;
 }
