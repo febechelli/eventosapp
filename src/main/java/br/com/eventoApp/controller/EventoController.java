@@ -5,8 +5,20 @@
 package br.com.eventoApp.controller;
 
 
+import br.com.eventoApp.model.Evento;
 import br.com.eventoApp.service.EventoService;
+
+import jakarta.validation.Valid;
+import java.util.List;
 import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
@@ -20,4 +32,34 @@ import org.springframework.web.bind.annotation.RestController;
 public class EventoController {
     
     private final EventoService eventoService;
+    
+    @PostMapping("/salvar")
+    public ResponseEntity<Evento> salvar (@Valid @RequestBody Evento evento){
+        Evento novoObj = eventoService.salvar(evento);
+    return new ResponseEntity<>(novoObj, HttpStatus.CREATED);
+    }
+    
+    @PutMapping("/editar/{id}")
+    public ResponseEntity<Evento> editar(@Valid @RequestBody Evento evento, @PathVariable Long id){
+        Evento novoObj = eventoService.editar(evento, id);
+        return new ResponseEntity<>(novoObj, HttpStatus.OK);
+    }
+    
+    @DeleteMapping("/excluir/{id}")
+    public ResponseEntity<Void> exlcuir (@PathVariable Long id){
+            eventoService.excluir(id);
+            return new ResponseEntity<>(HttpStatus.NO_CONTENT);
+    }
+    
+      @GetMapping("/buscar_todos")
+    public ResponseEntity<List<Evento>> buscarTodos(){
+        List<Evento> lista = eventoService.buscarTodos();
+        return new ResponseEntity<>(lista, HttpStatus.OK);
+    }
+    
+  @GetMapping("/buscar_id/{id}")
+    public ResponseEntity<Evento> buscarId(@PathVariable Long id){
+        Evento novoObj = eventoService.buscarId(id);
+        return new ResponseEntity<>(novoObj, HttpStatus.OK);
+    }
 }

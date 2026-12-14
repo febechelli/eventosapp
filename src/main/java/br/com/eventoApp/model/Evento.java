@@ -66,15 +66,15 @@ public class Evento {
     private LocalDate data;
 
     @OneToMany(mappedBy = "evento")
-    @JsonManagedReference
+    @JsonManagedReference("evento-equipes")
     private List<Equipe> equipe;
 
     @OneToMany(mappedBy = "evento")
-    @JsonManagedReference
+    @JsonManagedReference("evento-ingressos")
     private List<Ingresso> ingresso;
 
     @OneToMany(mappedBy = "evento")
-    @JsonManagedReference
+    @JsonManagedReference("evento-patrocinadores")
     private List<EventoPatrocinado> eventoPatrocinado;
 
     public Evento(String nome, String descricao, String local, Integer capacidade, LocalDate data) {

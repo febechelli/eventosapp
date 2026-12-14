@@ -65,7 +65,7 @@ public class Participante {
     private LocalDate nascimento;
 
     @OneToMany(mappedBy = "participante")
-    @JsonManagedReference
+    @JsonManagedReference("participante-ingressos")
     private List<Ingresso> ingresso;
 
     public Participante(String nome, String email, String telefone, String cpf, LocalDate nascimento) {

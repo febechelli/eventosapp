@@ -5,7 +5,9 @@
 package br.com.eventoApp.service;
 
 
+import br.com.eventoApp.model.Usuario;
 import br.com.eventoApp.repository.UsuarioRepository;
+import java.util.List;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
@@ -19,5 +21,31 @@ public class UsuarioService {
     
     
     private final UsuarioRepository usuarioRepo;
+    
+        public Usuario salvar(Usuario usuario) {
+        return usuarioRepo.save(usuario);
+    }
+
+    public Usuario editar(Usuario patrocinador, Long id) {
+        Usuario obj = usuarioRepo.findById(id).orElseThrow(() -> new RuntimeException("Usuário não encontrado"));
+        return obj;
+    }
+
+    public void excluir(Long id) {
+        usuarioRepo.deleteById(id);
+    }
+
+    public List<Usuario> buscarTodos() {
+        List<Usuario> lista = usuarioRepo.findAll();
+        if (lista.isEmpty()) {
+            throw new RuntimeException("Nenhuma usuario cadastrado");
+        }
+        return lista;
+    }
+
+    public Usuario buscarId(Long id) {
+        Usuario obj = usuarioRepo.findById(id).orElseThrow(() -> new RuntimeException("Usuário não encontrado"));
+        return obj;
+    }
     
 }

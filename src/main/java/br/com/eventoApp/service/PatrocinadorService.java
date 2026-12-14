@@ -4,8 +4,9 @@
  */
 package br.com.eventoApp.service;
 
-
+import br.com.eventoApp.model.Patrocinador;
 import br.com.eventoApp.repository.PatrocinadorRepository;
+import java.util.List;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
@@ -16,7 +17,32 @@ import org.springframework.stereotype.Service;
 @Service
 @RequiredArgsConstructor
 public class PatrocinadorService {
-    
+
     private final PatrocinadorRepository patrocinadorRepo;
-    
+
+    public Patrocinador salvar(Patrocinador patrocinador) {
+        return patrocinadorRepo.save(patrocinador);
+    }
+
+    public Patrocinador editar(Patrocinador patrocinador, Long id) {
+        Patrocinador obj = patrocinadorRepo.findById(id).orElseThrow(() -> new RuntimeException("Patrocinador não encontrado"));
+        return obj;
+    }
+
+    public void excluir(Long id) {
+        patrocinadorRepo.deleteById(id);
+    }
+
+    public List<Patrocinador> buscarTodos() {
+        List<Patrocinador> lista = patrocinadorRepo.findAll();
+        if (lista.isEmpty()) {
+            throw new RuntimeException("Nenhuma patrocinador cadastrado");
+        }
+        return lista;
+    }
+
+    public Patrocinador buscarId(Long id) {
+        Patrocinador obj = patrocinadorRepo.findById(id).orElseThrow(() -> new RuntimeException("Patrocinador não encontrado"));
+        return obj;
+    }
 }

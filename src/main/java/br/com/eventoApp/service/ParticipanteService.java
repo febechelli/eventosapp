@@ -5,7 +5,9 @@
 package br.com.eventoApp.service;
 
 
+import br.com.eventoApp.model.Participante;
 import br.com.eventoApp.repository.ParticipanteRepository;
+import java.util.List;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
@@ -20,4 +22,29 @@ public class ParticipanteService {
     
     private final ParticipanteRepository participanteRepo;
     
+        public Participante salvar(Participante participante) {
+        return participanteRepo.save(participante);
+    }
+
+    public Participante editar(Participante participante, Long id) {
+        Participante obj = participanteRepo.findById(id).orElseThrow(() -> new RuntimeException("Participante não encontrado"));
+        return obj;
+    }
+
+    public void excluir(Long id) {
+        participanteRepo.deleteById(id);
+    }
+
+    public List<Participante> buscarTodos() {
+        List<Participante> lista = participanteRepo.findAll();
+        if (lista.isEmpty()) {
+            throw new RuntimeException("Nenhuma participante cadastrado");
+        }
+        return lista;
+    }
+
+    public Participante buscarId(Long id) {
+        Participante obj = participanteRepo.findById(id).orElseThrow(() -> new RuntimeException("Participante não encontrado"));
+        return obj;
+    }
 }

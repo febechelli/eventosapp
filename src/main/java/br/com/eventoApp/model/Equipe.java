@@ -46,21 +46,19 @@ public class Equipe {
     @JoinColumn(name = "eventos_id")
     @JsonBackReference
     private Evento evento;
-    
+
     @OneToMany(mappedBy = "equipe")
-    @JsonManagedReference
+    @JsonManagedReference("equipe-funcionarios")
     private List<Funcionario> funcionario;
-   
 
     public Equipe(String nome) {
         this.nome = nome;
-       
+
     }
 
-   @Override
+    @Override
     public String toString() {
         return nome;
     }
-    
 
 }

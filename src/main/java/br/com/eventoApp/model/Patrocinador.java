@@ -61,7 +61,7 @@ public class Patrocinador {
     private String responsavel;
 
     @OneToMany(mappedBy = "patrocinador")
-    @JsonManagedReference
+    @JsonManagedReference("patrocinador-eventos")
     private List<EventoPatrocinado> eventoPatrocinado;
 
     @Override

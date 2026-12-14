@@ -53,10 +53,10 @@ public class Ingresso {
     @NotBlank
     private String numero;
 
-    @ManyToOne
-    @JoinColumn(name = "participantes_id")
-    @JsonBackReference
-    private Participante participante;
+@ManyToOne
+@JoinColumn(name = "participantes_id")
+@JsonBackReference("participante-ingressos")
+private Participante participante;
 
     @ManyToOne
     @JoinColumn(name = "eventos_id")
@@ -64,11 +64,5 @@ public class Ingresso {
     @NotNull
     private Evento evento;
 
-    public Ingresso(String tipo, BigDecimal valor, String disponibilidade, String numero) {
-        this.tipo = tipo;
-        this.valor = valor;
-        this.disponibilidade = disponibilidade;
-        this.numero = numero;
-
-    }
+   
 }

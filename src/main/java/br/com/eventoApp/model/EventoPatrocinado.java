@@ -11,7 +11,6 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
-import jakarta.persistence.ManyToMany;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 import java.math.BigDecimal;
@@ -31,29 +30,28 @@ import lombok.Setter;
 @NoArgsConstructor
 @AllArgsConstructor
 public class EventoPatrocinado {
-    
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private long id;
-    
+
     @Column(nullable = false, precision = 10, scale = 2)
     private BigDecimal valor;
-    
+
     @ManyToOne
     @JoinColumn(name = "eventos_id")
-    @JsonBackReference
+    @JsonBackReference("evento-patrocinadores")
     private Evento evento;
-    
+
     @ManyToOne
     @JoinColumn(name = "patrocinadores_id")
-    @JsonBackReference
+    @JsonBackReference("patrocinador-eventos")
     private Patrocinador patrocinador;
-
 
     public EventoPatrocinado(BigDecimal valor, Evento evento, Patrocinador patrocinador) {
         this.valor = valor;
         this.evento = evento;
         this.patrocinador = patrocinador;
     }
-  
+
 }
