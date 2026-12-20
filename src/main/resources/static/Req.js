@@ -1,0 +1,95 @@
+class Req {
+
+    constructor() {
+        this.url = "http://localhost:8080"
+    }
+
+    async cadastrar(obj, tabela) {
+
+        const resposta = await fetch(`${this.url}/${tabela}/salvar`, {
+
+            method: "POST",
+
+            headers: {
+                "Content-Type": "application/json"
+            },
+
+            body: JSON.stringify(obj)
+
+        })
+
+        if (!resposta.ok) {
+
+            const erro = await resposta.text()
+
+            console.error("Erro retornado pelo Spring:", erro)
+
+            throw new Error("Erro ao cadastrar: " + resposta.status)
+        }
+    }
+
+
+    async editar(obj, id, tabela) {
+
+        const resposta = await fetch(`${this.url}/${tabela}/editar/${id}`, {
+
+            method: "PUT",
+
+            headers: {
+                "Content-Type": "application/json"
+            },
+
+            body: JSON.stringify(obj)
+
+        })
+
+        if (!resposta.ok) {
+            throw new Error("Erro ao editar: " + resposta.status)
+        }
+
+        return await resposta.json()
+    }
+
+
+    async excluir(id, tabela) {
+
+        const resposta = await fetch(`${this.url}/${tabela}/excluir/${id}`, {
+
+            method: "DELETE"
+
+        })
+
+        if (!resposta.ok) {
+            throw new Error("Erro ao excluir: " + resposta.status)
+        }
+
+        return await resposta.text()
+    }
+
+
+    async buscarTodos(tabela) {
+
+        const resposta = await fetch(`${this.url}/${tabela}/buscar_todos_completo_dto`)
+
+        if (!resposta.ok) {
+            throw new Error("Erro ao buscar: " + resposta.status)
+        }
+
+        return await resposta.json()
+    }
+
+
+    async buscarId(id, tabela) {
+
+        const resposta = await fetch(`${this.url}/${tabela}/buscar_todos_id/${id}`)
+
+        if (!resposta.ok) {
+            throw new Error("Erro ao buscar ID: " + resposta.status)
+        }
+
+        return await resposta.json()
+    }
+
+}
+
+export default Req

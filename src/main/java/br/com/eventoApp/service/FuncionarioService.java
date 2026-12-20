@@ -4,7 +4,11 @@
  */
 package br.com.eventoApp.service;
 
+import br.com.eventoApp.dto.FuncionarioCompletoDto;
+import br.com.eventoApp.dto.FuncionarioDto;
+import br.com.eventoApp.model.Equipe;
 import br.com.eventoApp.model.Funcionario;
+import br.com.eventoApp.repository.EquipeRepository;
 import br.com.eventoApp.repository.FuncionarioRepository;
 import java.util.List;
 import lombok.RequiredArgsConstructor;
@@ -19,9 +23,27 @@ import org.springframework.stereotype.Service;
 public class FuncionarioService {
 
     private final FuncionarioRepository funcionarioRepo;
+    private final EquipeRepository equipeRepo;
 
-    public Funcionario salvar(Funcionario funcionario) {
-        return funcionarioRepo.save(funcionario);
+    public Funcionario salvar(FuncionarioDto funcionario) {
+
+        Funcionario novoObj = new Funcionario();
+        Long id = funcionario.getEquipe_id();
+
+        novoObj.setNome(funcionario.getNome());
+        novoObj.setEmail(funcionario.getEmail());
+        novoObj.setTelefone(funcionario.getTelefone());
+        novoObj.setCpf(funcionario.getCpf());
+        novoObj.setNascimento(funcionario.getNascimento());
+        novoObj.setSetor(funcionario.getSetor());
+
+        if (id == null) {
+            return funcionarioRepo.save(novoObj);
+        } else {
+            Equipe equipe = equipeRepo.findById(id).orElseThrow(() -> new RuntimeException("Equipe não encontrada"));
+            novoObj.setEquipe(equipe);
+            return funcionarioRepo.save(novoObj);
+        }
     }
 
     public Funcionario editar(Funcionario funcionario, Long id) {
@@ -44,6 +66,28 @@ public class FuncionarioService {
     public Funcionario buscarId(Long id) {
         Funcionario obj = funcionarioRepo.findById(id).orElseThrow(() -> new RuntimeException("Funcionário não encontrado"));
         return obj;
+    }
+
+    public List<FuncionarioDto> buscarTodosDto() {
+
+        List<FuncionarioDto> lista = funcionarioRepo.buscarTodosDto();
+
+        if (lista.isEmpty()) {
+            throw new RuntimeException("Nenhum funcionário cadastrado");
+        }
+
+        return lista;
+    }
+
+    public List<FuncionarioCompletoDto> buscarTodosCompletoDto() {
+
+        List<FuncionarioCompletoDto> lista = funcionarioRepo.buscarTodosCompletoDto();
+
+        if (lista.isEmpty()) {
+            throw new RuntimeException("Nenhum funcionário cadastrado");
+        }
+
+        return lista;
     }
 
 }

@@ -53,16 +53,14 @@ public class Ingresso {
     @NotBlank
     private String numero;
 
-@ManyToOne
-@JoinColumn(name = "participantes_id")
-@JsonBackReference("participante-ingressos")
-private Participante participante;
+    @ManyToOne
+    @JoinColumn(name = "participante_id")
+    @JsonBackReference("participante-ingressos")
+    private Participante participante;
 
     @ManyToOne
-    @JoinColumn(name = "eventos_id")
-    @JsonBackReference
-    @NotNull
+    @JoinColumn(name = "evento_id")
+    @JsonBackReference("evento-ingressos")
     private Evento evento;
 
-   
 }

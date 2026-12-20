@@ -43,8 +43,8 @@ public class Equipe {
     private String nome;
 
     @ManyToOne
-    @JoinColumn(name = "eventos_id")
-    @JsonBackReference
+    @JoinColumn(name = "evento_id")
+    @JsonBackReference("evento-equipes")
     private Evento evento;
 
     @OneToMany(mappedBy = "equipe")

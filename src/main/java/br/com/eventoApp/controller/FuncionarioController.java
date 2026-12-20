@@ -4,6 +4,8 @@
  */
 package br.com.eventoApp.controller;
 
+import br.com.eventoApp.dto.FuncionarioCompletoDto;
+import br.com.eventoApp.dto.FuncionarioDto;
 import br.com.eventoApp.model.Funcionario;
 import br.com.eventoApp.service.FuncionarioService;
 
@@ -33,7 +35,7 @@ public class FuncionarioController {
     private final FuncionarioService funcionarioService;
 
     @PostMapping("/salvar")
-    public ResponseEntity<Funcionario> salvar(@Valid @RequestBody Funcionario funcionario) {
+    public ResponseEntity<Funcionario> salvar(@Valid @RequestBody FuncionarioDto funcionario) {
         Funcionario novoObj = funcionarioService.salvar(funcionario);
         return new ResponseEntity<>(novoObj, HttpStatus.CREATED);
     }
@@ -50,17 +52,28 @@ public class FuncionarioController {
         return new ResponseEntity<>(HttpStatus.NO_CONTENT);
     }
 
-     @GetMapping("/buscar_todos")
+    @GetMapping("/buscar_todos")
     public ResponseEntity<List<Funcionario>> busscarTodos() {
         List<Funcionario> lista = funcionarioService.buscarTodos();
         return new ResponseEntity<>(lista, HttpStatus.OK);
     }
 
-  @GetMapping("/buscar_id/{id}")
+    @GetMapping("/buscar_id/{id}")
     public ResponseEntity<Funcionario> buscarId(@PathVariable Long id) {
         Funcionario novoObj = funcionarioService.buscarId(id);
         return new ResponseEntity<>(novoObj, HttpStatus.OK);
+    }
 
+    @GetMapping("/buscar_todos_dto")
+    public ResponseEntity<List<FuncionarioDto>> buscarTodosDto() {
+        List<FuncionarioDto> lista = funcionarioService.buscarTodosDto();
+        return new ResponseEntity<>(lista, HttpStatus.OK);
+    }
+
+    @GetMapping("/buscar_todos_completo_dto")
+    public ResponseEntity<List<FuncionarioCompletoDto>> buscarTodosCompletoDto() {
+        List<FuncionarioCompletoDto> lista = funcionarioService.buscarTodosCompletoDto();
+        return new ResponseEntity<>(lista, HttpStatus.OK);
     }
 
 }

@@ -4,7 +4,6 @@
  */
 package br.com.eventoApp.dto;
 
-import java.time.LocalDate;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -22,11 +21,5 @@ public class ParticipanteDto {
 
     private Long id;
     private String nome;
-    private String email;
-    private String telefone;
     private String cpf;
-    private LocalDate nascimento;
-    private Long ingresso_id;
-    private Long ingresso_numero;
-    private Long ingresso_valor;
 }

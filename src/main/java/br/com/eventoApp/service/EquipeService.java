@@ -4,8 +4,12 @@
  */
 package br.com.eventoApp.service;
 
+import br.com.eventoApp.dto.EquipeCompletoDto;
+import br.com.eventoApp.dto.EquipeDto;
 import br.com.eventoApp.model.Equipe;
+import br.com.eventoApp.model.Evento;
 import br.com.eventoApp.repository.EquipeRepository;
+import br.com.eventoApp.repository.EventoRepository;
 import java.util.List;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -19,9 +23,23 @@ import org.springframework.stereotype.Service;
 public class EquipeService {
 
     private final EquipeRepository equipeRepo;
+    private final EventoRepository eventoRepo;
 
-    public Equipe salvar(Equipe equipe) {
-        return equipeRepo.save(equipe);
+    public Equipe salvar(EquipeDto equipe) {
+        
+        Equipe novoObj = new Equipe();
+        novoObj.setNome(equipe.getNome());
+        
+        Long id = equipe.getEvento_id();
+        
+        if(id == null){
+        return equipeRepo.save(novoObj);
+        } else{
+        Evento evento = eventoRepo.findById(id).orElseThrow(() -> new RuntimeException("Participante não encontrado"));
+        novoObj.setEvento(evento);
+        return equipeRepo.save(novoObj);
+        }
+        
     }
 
     public Equipe editar(Equipe equipe, Long id) {
@@ -45,5 +63,22 @@ public class EquipeService {
         Equipe obj = equipeRepo.findById(id).orElseThrow(() -> new RuntimeException("Equipe não encontrado"));
         return obj;
     }
+    
+       public List<EquipeCompletoDto> buscarTodosCompletoDto() {
+        List<EquipeCompletoDto> lista = equipeRepo.buscarTodosCompletoDto();
+        if (lista.isEmpty()) {
+            throw new RuntimeException("Nenhuma equipe cadastrada");
+        }
+        return lista;
+    }
+       
+        public List<EquipeDto> buscarTodosDto() {
+        List<EquipeDto> lista = equipeRepo.buscarTodosDto();
+        if (lista.isEmpty()) {
+            throw new RuntimeException("Nenhuma equipe cadastrada");
+        }
+        return lista;
+    }
 
 }
+    

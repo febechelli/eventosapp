@@ -16,8 +16,7 @@ import lombok.Setter;
 @NoArgsConstructor
 @AllArgsConstructor
 public class FuncionarioDto {
-    
-    private Long id;
+
     private String nome;
     private String email;
     private String telefone;
@@ -25,6 +24,4 @@ public class FuncionarioDto {
     private LocalDate nascimento;
     private String setor;
     private Long equipe_id;
-    private String equipe_nome;
-    
 }

@@ -4,9 +4,12 @@
  */
 package br.com.eventoApp.repository;
 
-
+import br.com.eventoApp.dto.FuncionarioCompletoDto;
+import br.com.eventoApp.dto.FuncionarioDto;
 import br.com.eventoApp.model.Funcionario;
+import java.util.List;
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
 import org.springframework.stereotype.Repository;
 
 /**
@@ -15,5 +18,37 @@ import org.springframework.stereotype.Repository;
  */
 @Repository
 public interface FuncionarioRepository extends JpaRepository<Funcionario, Long> {
-    
+
+    @Query("""
+       SELECT new br.com.eventoApp.dto.FuncionarioDto(
+           f.nome,
+           f.email,
+           f.telefone,
+           f.cpf,
+           f.nascimento,
+           f.setor,
+           e.id
+       )
+       FROM Funcionario f
+       LEFT JOIN f.equipe e
+       """)
+    List<FuncionarioDto> buscarTodosDto();
+
+    @Query("""
+       SELECT new br.com.eventoApp.dto.FuncionarioCompletoDto(
+           f.id,
+           f.nome,
+           f.email,
+           f.telefone,
+           f.cpf,
+           f.nascimento,
+           f.setor,
+           e.id,
+           e.nome
+       )
+       FROM Funcionario f
+       LEFT JOIN f.equipe e
+       """)
+    List<FuncionarioCompletoDto> buscarTodosCompletoDto();
+
 }

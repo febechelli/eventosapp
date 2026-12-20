@@ -4,6 +4,8 @@
  */
 package br.com.eventoApp.controller;
 
+import br.com.eventoApp.dto.IngressoCompletoDto;
+import br.com.eventoApp.dto.IngressoDto;
 import br.com.eventoApp.model.Ingresso;
 import br.com.eventoApp.service.IngressoService;
 
@@ -20,6 +22,7 @@ import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
+
 /**
  *
  * @author Felipe
@@ -32,7 +35,7 @@ public class IngressoController {
     private final IngressoService ingressoService;
 
     @PostMapping("/salvar")
-    public ResponseEntity<Ingresso> salvar(@Valid @RequestBody Ingresso ingresso) {
+    public ResponseEntity<Ingresso> salvar(@Valid @RequestBody IngressoDto ingresso) {
         Ingresso novoObj = ingressoService.salvar(ingresso);
         return new ResponseEntity<>(novoObj, HttpStatus.CREATED);
     }
@@ -55,9 +58,25 @@ public class IngressoController {
         return new ResponseEntity<>(lista, HttpStatus.OK);
     }
 
-   @GetMapping("/buscar_id/{id}")
+    @GetMapping("/buscar_id/{id}")
     public ResponseEntity<Ingresso> buscarId(@PathVariable Long id) {
         Ingresso novoObj = ingressoService.buscarId(id);
         return new ResponseEntity<>(novoObj, HttpStatus.OK);
+    }
+
+    @GetMapping("/buscar_todos_dto")
+    public ResponseEntity<List<IngressoDto>> buscarTodosDto() {
+
+        List<IngressoDto> lista = ingressoService.buscarTodosDto();
+
+        return new ResponseEntity<>(lista, HttpStatus.OK);
+    }
+
+    @GetMapping("/buscar_todos_completo_dto")
+    public ResponseEntity<List<IngressoCompletoDto>> buscarTodosCompletoDto() {
+
+        List<IngressoCompletoDto> lista = ingressoService.buscarTodosCompletoDto();
+
+        return new ResponseEntity<>(lista, HttpStatus.OK);
     }
 }

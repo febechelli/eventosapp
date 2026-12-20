@@ -4,9 +4,12 @@
  */
 package br.com.eventoApp.repository;
 
-
+import br.com.eventoApp.dto.EventoCompletoDto;
+import br.com.eventoApp.dto.EventoDto;
 import br.com.eventoApp.model.Evento;
+import java.util.List;
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
 import org.springframework.stereotype.Repository;
 
 /**
@@ -15,5 +18,27 @@ import org.springframework.stereotype.Repository;
  */
 @Repository
 public interface EventoRepository extends JpaRepository<Evento, Long> {
-    
+
+    @Query("""
+        SELECT new br.com.eventoApp.dto.EventoDto(
+            e.id,
+            e.nome
+        )
+        FROM Evento e
+    """)
+    List<EventoDto> buscarTodosDto();
+
+    @Query("""
+    SELECT new br.com.eventoApp.dto.EventoCompletoDto(
+        e.id,
+        e.nome,
+        e.descricao,
+        e.local,
+        e.capacidade,
+        e.data
+    )
+    FROM Evento e
+""")
+    List<EventoCompletoDto> buscarTodosCompletoDto();
+
 }

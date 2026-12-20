@@ -39,12 +39,12 @@ public class EventoPatrocinado {
     private BigDecimal valor;
 
     @ManyToOne
-    @JoinColumn(name = "eventos_id")
+    @JoinColumn(name = "evento_id")
     @JsonBackReference("evento-patrocinadores")
     private Evento evento;
 
     @ManyToOne
-    @JoinColumn(name = "patrocinadores_id")
+    @JoinColumn(name = "patrocinador_id")
     @JsonBackReference("patrocinador-eventos")
     private Patrocinador patrocinador;
 

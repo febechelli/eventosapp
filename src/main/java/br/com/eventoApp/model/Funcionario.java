@@ -63,7 +63,7 @@ public class Funcionario {
 
     @Column(nullable = false)
     @NotNull
-    @Past
+    @Past(message = "deve ser uma data passada")
     private LocalDate nascimento;
 
     @Column(nullable = false, length = 10)
@@ -71,11 +71,10 @@ public class Funcionario {
     private String setor;
 
     @ManyToOne
-    @JoinColumn(name = "equipes_id")
-    @JsonBackReference
+    @JoinColumn(name = "equipe_id", nullable = true)
+    @JsonBackReference("equipe-funcionarios")
     private Equipe equipe;
 
-  
     public Funcionario(String nome, String email, String telefone, String cpf, LocalDate nascimento, String setor) {
         this.nome = nome;
         this.email = email;

@@ -1,4 +1,5 @@
-
+import Combo from "./Combo.js"
+import Service from "./Service.js"
 
 class Paginas {
 
@@ -7,7 +8,12 @@ class Paginas {
         this.conteudo = document.querySelector("#conteudo")
         this.elementoNav = document.querySelector("nav")
         this.elementoFooter = document.querySelector("footer")
+        this.combo = new Combo()
+        this.service = new Service()
     }
+
+
+    //ESTRUTURA
 
     inicio() {
         this.conteudo.innerHTML = `
@@ -39,6 +45,9 @@ class Paginas {
         `
     }
 
+
+    //ACESSO AO SISTEMA
+
     acesso() {
         this.conteudo.innerHTML = `
         <h2>Acesso ao Sistema</h2>
@@ -55,6 +64,9 @@ class Paginas {
     `
     }
 
+
+    //NAVEGADOR
+
     cadastros() {
 
         this.conteudo.innerHTML = `
@@ -69,6 +81,7 @@ class Paginas {
     
                     </div>`
     }
+
 
     painelGestaoIngressos() {
 
@@ -113,6 +126,7 @@ class Paginas {
 
     `
     }
+
 
     listar() {
 
@@ -227,7 +241,7 @@ class Paginas {
         `
     }
 
-       usuarios() {
+    usuarios() {
 
         this.conteudo.innerHTML = `
         <h2>Usuários</h2>
@@ -261,6 +275,9 @@ class Paginas {
         `
     }
 
+
+    //FORMULARIOS CADASTRO
+
     formEquipe() {
 
         this.conteudo.innerHTML = `
@@ -272,15 +289,17 @@ class Paginas {
             <input type="text" id="nome" name="nome" maxlength="15" required>
 
             <label for="evento">Evento:</label>
-            <select id="evento" name="evento">
+            <select id="evento" name="evento_id">
                 <option value="">Selecione um evento</option>
             </select>
 
-            <button type="submit">Cadastrar</button>
+            <button id="formEquipe" type="submit">Cadastrar</button>
 
         </form>
         <button type="button" data-pagina="voltar" data-destino="cadastros">Voltar</button>
         `
+        this.combo.equipe()
+        this.service.cadastrar("equipes")
     }
 
     formEvento() {
@@ -308,8 +327,11 @@ class Paginas {
             <button type="submit">Cadastrar</button>
 
         </form>
+
         <button type="button" data-pagina="voltar" data-destino="cadastros">Voltar</button>
-        `
+    `
+        this.service.cadastrar("eventos")
+
     }
 
     formFuncionario() {
@@ -338,15 +360,20 @@ class Paginas {
             <input type="text" id="setor" name="setor" maxlength="10">
 
             <label for="equipe">Equipe:</label>
-            <select id="equipe" name="equipe">
+
+
+            <select id="equipe" name="equipe_id">
                 <option value="">Selecione uma equipe</option>
             </select>
 
-            <button type="submit">Cadastrar</button>
+            <button id="formFuncionario" type="submit">Cadastrar</button>
 
         </form>
          <button type="button" data-pagina="voltar" data-destino="cadastros">Voltar</button>
         `
+
+        this.combo.funcionario()
+        this.service.cadastrar("funcionarios")
     }
 
     formIngresso() {
@@ -373,20 +400,23 @@ class Paginas {
             <input type="text" id="numero" name="numero" maxlength="5" required>
 
             <label for="participante">Participante:</label>
-            <select id="participante" name="participante">
+            <select id="participante" name="participante_id">
                 <option value="">Selecione um participante</option>
             </select>
 
             <label for="evento">Evento:</label>
-            <select id="evento" name="evento">
+            <select id="evento" name="evento_id">
                 <option value="">Selecione um evento</option>
             </select>
 
-            <button type="submit">Cadastrar</button>
+            <button id="formIngresso" type="submit">Cadastrar</button>
 
         </form>
          <button type="button" data-pagina="voltar" data-destino="cadastros">Voltar</button>
         `
+
+        this.combo.ingresso()
+        this.service.cadastrar("ingressos")
     }
 
     formParticipante() {
@@ -411,11 +441,13 @@ class Paginas {
             <label for="nascimento">Data de nascimento:</label>
             <input type="date" id="nascimento" name="nascimento" required>
 
-            <button type="submit">Cadastrar</button>
+            <button id="formParticipante" type="submit">Cadastrar</button>
 
         </form>
          <button type="button" data-pagina="voltar" data-destino="cadastros">Voltar</button>
         `
+
+        this.service.cadastrar("participantes")
     }
 
     formPatrocinador() {
@@ -440,11 +472,13 @@ class Paginas {
             <label for="responsavel">Responsável:</label>
             <input type="text" id="responsavel" name="responsavel" maxlength="45" required>
 
-            <button type="submit">Cadastrar</button>
+            <button id="formPatrocinador" type="submit">Cadastrar</button>
 
         </form>
          <button type="button" data-pagina="voltar" data-destino="cadastros">Voltar</button>
         `
+
+        this.service.cadastrar("patrocinadores")
     }
 
     formUsuario() {
@@ -467,24 +501,56 @@ class Paginas {
                 <option value="FUNCIONARIO">Funcionário</option>
             </select>
 
-            <button type="submit">Cadastrar</button>
+            <button id="formUsuario" type="submit">Cadastrar</button>
 
         </form>
          <button type="button" data-pagina="usuarios" data-destino="usuarios">Voltar</button>
         `
+
+        this.service.cadastrar("usuarios")
     }
 
-    formPatrocinarEvento(){
+    formPatrocinarEvento() {
 
         this.conteudo.innerHTML = `
                 <form id="formCadastro">
                 <input type="text" placeholder="Nome do Evento">
                 <input type="text" placeholder="CNPJ do patrocinador">
                 <input type="text" placeholder="Valor do patrocínio">
-                <button type="submit">Patrocinar</button>
+                <button id="formPatrocinarEvento" type="submit">Patrocinar</button>
                 </form>
                 <button type="button" data-pagina="eventosPatrocinados" data-destino="eventosPatrocinados">Voltar</button>
         `
+
+        this.combo.equipe()
+        this.service.cadastrar("eventospatrocinados")
+
+    }
+
+    //FORMULARIO EDICAO
+    
+    formEquipeEditar(id) {
+
+        this.conteudo.innerHTML = `
+        <h2>Cadastrar Equipe</h2>
+
+        <form id="formCadastro">
+
+            <label for="nome">Nome:</label>
+            <input type="text" id="nome" name="nome" maxlength="15" required>
+
+            <label for="evento">Evento:</label>
+            <select id="evento" name="evento_id">
+                <option value="">Selecione um evento</option>
+            </select>
+
+            <button id="formEquipe" type="submit">Cadastrar</button>
+
+        </form>
+        <button type="button" data-pagina="voltar" data-destino="cadastros">Voltar</button>
+        `
+        this.combo.equipe()
+        this.service.editar("equipes")
     }
 }
 

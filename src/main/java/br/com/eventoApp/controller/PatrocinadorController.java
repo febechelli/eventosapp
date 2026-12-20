@@ -4,6 +4,8 @@
  */
 package br.com.eventoApp.controller;
 
+import br.com.eventoApp.dto.PatrocinadorCompletoDto;
+import br.com.eventoApp.dto.PatrocinadorDto;
 import br.com.eventoApp.model.Patrocinador;
 import br.com.eventoApp.service.PatrocinadorService;
 
@@ -29,11 +31,10 @@ import org.springframework.web.bind.annotation.RestController;
 @RequestMapping("/patrocinadores")
 @RequiredArgsConstructor
 public class PatrocinadorController {
-    
+
     private final PatrocinadorService patrocinadorService;
-    
-      
-   @PostMapping("/salvar")
+
+    @PostMapping("/salvar")
     public ResponseEntity<Patrocinador> salvar(@Valid @RequestBody Patrocinador patrocinador) {
         Patrocinador novoObj = patrocinadorService.salvar(patrocinador);
         return new ResponseEntity<>(novoObj, HttpStatus.CREATED);
@@ -61,5 +62,17 @@ public class PatrocinadorController {
     public ResponseEntity<Patrocinador> buscarId(@PathVariable Long id) {
         Patrocinador novoObj = patrocinadorService.buscarId(id);
         return new ResponseEntity<>(novoObj, HttpStatus.OK);
+    }
+
+    @GetMapping("/buscar_todos_dto")
+    public ResponseEntity<List<PatrocinadorDto>> buscarTodosDto() {
+        List<PatrocinadorDto> lista = patrocinadorService.buscarTodosDto();
+        return new ResponseEntity<>(lista, HttpStatus.OK);
+    }
+
+    @GetMapping("/buscar_todos_completo_dto")
+    public ResponseEntity<List<PatrocinadorCompletoDto>> buscarTodosCompletoDto() {
+        List<PatrocinadorCompletoDto> lista = patrocinadorService.buscarTodosCompletoDto();
+        return new ResponseEntity<>(lista, HttpStatus.OK);
     }
 }

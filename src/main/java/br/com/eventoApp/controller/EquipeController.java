@@ -4,6 +4,8 @@
  */
 package br.com.eventoApp.controller;
 
+import br.com.eventoApp.dto.EquipeCompletoDto;
+import br.com.eventoApp.dto.EquipeDto;
 import br.com.eventoApp.model.Equipe;
 import br.com.eventoApp.service.EquipeService;
 import jakarta.validation.Valid;
@@ -34,7 +36,7 @@ public class EquipeController {
     private final EquipeService equipeService;
 
     @PostMapping("/salvar")
-    public ResponseEntity<Equipe> salvar(@Valid @RequestBody Equipe equipe) {
+    public ResponseEntity<Equipe> salvar(@Valid @RequestBody EquipeDto equipe) {
         Equipe novoObj = equipeService.salvar(equipe);
         return new ResponseEntity<>(novoObj, HttpStatus.CREATED);
     }
@@ -52,7 +54,7 @@ public class EquipeController {
     }
 
     @GetMapping("/buscar_todos")
-    public ResponseEntity<List<Equipe>> buscarTodos(){
+    public ResponseEntity<List<Equipe>> buscarTodos() {
         List<Equipe> lista = equipeService.buscarTodos();
         return new ResponseEntity<>(lista, HttpStatus.OK);
     }
@@ -63,4 +65,15 @@ public class EquipeController {
         return new ResponseEntity<>(novoObj, HttpStatus.OK);
     }
 
+    @GetMapping("/buscar_todos_completo_dto")
+    public ResponseEntity<List<EquipeCompletoDto>> buscarTodosCompletoDto() {
+        List<EquipeCompletoDto> lista = equipeService.buscarTodosCompletoDto();
+        return new ResponseEntity<>(lista, HttpStatus.OK);
+    }
+
+    @GetMapping("/buscar_todos_dto")
+    public ResponseEntity<List<EquipeDto>> buscarTodosDto() {
+        List<EquipeDto> lista = equipeService.buscarTodosDto();
+        return new ResponseEntity<>(lista, HttpStatus.OK);
+    }
 }

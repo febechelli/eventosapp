@@ -4,9 +4,11 @@
  */
 package br.com.eventoApp.repository;
 
-
+import br.com.eventoApp.dto.IngressoCompletoDto;
+import br.com.eventoApp.dto.IngressoDto;
 import br.com.eventoApp.model.Ingresso;
 import java.math.BigDecimal;
+import java.util.List;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
@@ -42,4 +44,38 @@ public interface IngressoRepository extends JpaRepository<Ingresso, Long> {
            AND i.participante IS NOT NULL
            """)
     BigDecimal calcularValorMedio(@Param("eventoId") Long eventoId);
+
+    @Query("""
+       SELECT new br.com.eventoApp.dto.IngressoDto(
+           i.tipo,
+           i.valor,
+           i.disponibilidade,
+           i.numero,
+           p.id,
+           e.id
+       )
+       FROM Ingresso i
+       LEFT JOIN i.participante p
+       LEFT JOIN i.evento e
+       """)
+    List<IngressoDto> buscarTodosDto();
+
+    @Query("""
+       SELECT new br.com.eventoApp.dto.IngressoCompletoDto(
+           i.id,
+           i.tipo,
+           i.valor,
+           i.disponibilidade,
+           i.numero,
+           p.id,
+           p.nome,
+           p.cpf,
+           e.id,
+           e.nome
+       )
+       FROM Ingresso i
+       LEFT JOIN i.participante p
+       LEFT JOIN i.evento e
+       """)
+    List<IngressoCompletoDto> buscarTodosCompletoDto();
 }

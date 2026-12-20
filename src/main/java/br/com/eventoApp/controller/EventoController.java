@@ -4,7 +4,8 @@
  */
 package br.com.eventoApp.controller;
 
-
+import br.com.eventoApp.dto.EventoCompletoDto;
+import br.com.eventoApp.dto.EventoDto;
 import br.com.eventoApp.model.Evento;
 import br.com.eventoApp.service.EventoService;
 
@@ -30,36 +31,52 @@ import org.springframework.web.bind.annotation.RestController;
 @RequestMapping("/eventos")
 @RequiredArgsConstructor
 public class EventoController {
-    
+
     private final EventoService eventoService;
-    
+
     @PostMapping("/salvar")
-    public ResponseEntity<Evento> salvar (@Valid @RequestBody Evento evento){
+    public ResponseEntity<Evento> salvar(@Valid @RequestBody Evento evento) {
         Evento novoObj = eventoService.salvar(evento);
-    return new ResponseEntity<>(novoObj, HttpStatus.CREATED);
+        return new ResponseEntity<>(novoObj, HttpStatus.CREATED);
     }
-    
+
     @PutMapping("/editar/{id}")
-    public ResponseEntity<Evento> editar(@Valid @RequestBody Evento evento, @PathVariable Long id){
-        Evento novoObj = eventoService.editar(evento, id);
-        return new ResponseEntity<>(novoObj, HttpStatus.OK);
+    public ResponseEntity<Void> editar(
+            @Valid @RequestBody Evento evento,
+            @PathVariable Long id) {
+
+        eventoService.editar(evento, id);
+
+        return ResponseEntity.noContent().build();
     }
-    
+
     @DeleteMapping("/excluir/{id}")
-    public ResponseEntity<Void> exlcuir (@PathVariable Long id){
-            eventoService.excluir(id);
-            return new ResponseEntity<>(HttpStatus.NO_CONTENT);
+    public ResponseEntity<Void> exlcuir(@PathVariable Long id) {
+        eventoService.excluir(id);
+        return new ResponseEntity<>(HttpStatus.NO_CONTENT);
     }
-    
-      @GetMapping("/buscar_todos")
-    public ResponseEntity<List<Evento>> buscarTodos(){
+
+    @GetMapping("/buscar_todos")
+    public ResponseEntity<List<Evento>> buscarTodos() {
         List<Evento> lista = eventoService.buscarTodos();
         return new ResponseEntity<>(lista, HttpStatus.OK);
     }
-    
-  @GetMapping("/buscar_id/{id}")
-    public ResponseEntity<Evento> buscarId(@PathVariable Long id){
+
+    @GetMapping("/buscar_id/{id}")
+    public ResponseEntity<Evento> buscarId(@PathVariable Long id) {
         Evento novoObj = eventoService.buscarId(id);
         return new ResponseEntity<>(novoObj, HttpStatus.OK);
+    }
+
+    @GetMapping("/buscar_todos_dto")
+    public ResponseEntity<List<EventoDto>> buscarTodosDto() {
+        List<EventoDto> lista = eventoService.buscarTodosDto();
+        return new ResponseEntity<>(lista, HttpStatus.OK);
+    }
+
+    @GetMapping("/buscar_todos_completo_dto")
+    public ResponseEntity<List<EventoCompletoDto>> buscarTodosCompletoDto() {
+        List<EventoCompletoDto> lista = eventoService.buscarTodosCompletoDto();
+        return new ResponseEntity<>(lista, HttpStatus.OK);
     }
 }

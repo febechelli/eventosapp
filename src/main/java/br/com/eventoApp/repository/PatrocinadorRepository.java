@@ -4,9 +4,12 @@
  */
 package br.com.eventoApp.repository;
 
-
+import br.com.eventoApp.dto.PatrocinadorCompletoDto;
+import br.com.eventoApp.dto.PatrocinadorDto;
 import br.com.eventoApp.model.Patrocinador;
+import java.util.List;
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
 import org.springframework.stereotype.Repository;
 
 /**
@@ -15,5 +18,28 @@ import org.springframework.stereotype.Repository;
  */
 @Repository
 public interface PatrocinadorRepository extends JpaRepository<Patrocinador, Long> {
-    
+
+    @Query("""
+       SELECT new br.com.eventoApp.dto.PatrocinadorDto(
+           p.id,
+           p.nome,
+           p.cnpj
+       )
+       FROM Patrocinador p
+       """)
+    List<PatrocinadorDto> buscarTodosDto();
+
+    @Query("""
+       SELECT new br.com.eventoApp.dto.PatrocinadorCompletoDto(
+           p.id,
+           p.nome,
+           p.email,
+           p.telefone,
+           p.cnpj,
+           p.responsavel
+       )
+       FROM Patrocinador p
+       """)
+    List<PatrocinadorCompletoDto> buscarTodosCompletoDto();
+
 }

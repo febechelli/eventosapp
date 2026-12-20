@@ -4,8 +4,11 @@
  */
 package br.com.eventoApp.service;
 
+import br.com.eventoApp.dto.EventoCompletoDto;
+import br.com.eventoApp.dto.EventoDto;
 import br.com.eventoApp.model.Evento;
 import br.com.eventoApp.repository.EventoRepository;
+import jakarta.transaction.Transactional;
 import java.util.List;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -17,17 +20,26 @@ import org.springframework.stereotype.Service;
 @Service
 @RequiredArgsConstructor
 public class EventoService {
-    
 
     private final EventoRepository eventoRepo;
-    
-        public Evento salvar(Evento evento) {
+
+    public Evento salvar(Evento evento) {
         return eventoRepo.save(evento);
     }
 
+    @Transactional
     public Evento editar(Evento evento, Long id) {
-        Evento obj = eventoRepo.findById(id).orElseThrow(() -> new RuntimeException("Evento não encontrado"));
-        return obj;
+
+        Evento obj = eventoRepo.findById(id)
+                .orElseThrow(() -> new RuntimeException("Evento não encontrado"));
+
+        obj.setCapacidade(evento.getCapacidade());
+        obj.setData(evento.getData());
+        obj.setDescricao(evento.getDescricao());
+        obj.setLocal(evento.getLocal());
+        obj.setNome(evento.getNome());
+
+        return eventoRepo.save(obj);
     }
 
     public void excluir(Long id) {
@@ -46,5 +58,25 @@ public class EventoService {
         Evento obj = eventoRepo.findById(id).orElseThrow(() -> new RuntimeException("Evento não encontrado"));
         return obj;
     }
-    
+
+    public List<EventoCompletoDto> buscarTodosCompletoDto() {
+        List<EventoCompletoDto> lista = eventoRepo.buscarTodosCompletoDto();
+
+        if (lista.isEmpty()) {
+            throw new RuntimeException("Nenhum evento cadastrado");
+        }
+
+        return lista;
+    }
+
+    public List<EventoDto> buscarTodosDto() {
+        List<EventoDto> lista = eventoRepo.buscarTodosDto();
+
+        if (lista.isEmpty()) {
+            throw new RuntimeException("Nenhum evento cadastrado");
+        }
+
+        return lista;
+    }
+
 }

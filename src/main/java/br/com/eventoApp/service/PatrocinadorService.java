@@ -4,6 +4,8 @@
  */
 package br.com.eventoApp.service;
 
+import br.com.eventoApp.dto.PatrocinadorCompletoDto;
+import br.com.eventoApp.dto.PatrocinadorDto;
 import br.com.eventoApp.model.Patrocinador;
 import br.com.eventoApp.repository.PatrocinadorRepository;
 import java.util.List;
@@ -45,4 +47,23 @@ public class PatrocinadorService {
         Patrocinador obj = patrocinadorRepo.findById(id).orElseThrow(() -> new RuntimeException("Patrocinador não encontrado"));
         return obj;
     }
+    
+    public List<PatrocinadorDto> buscarTodosDto() {
+    List<PatrocinadorDto> lista = patrocinadorRepo.buscarTodosDto();
+    if (lista.isEmpty()) {
+        throw new RuntimeException("Nenhum patrocinador cadastrado");
+    }
+
+    return lista;
+}
+
+
+public List<PatrocinadorCompletoDto> buscarTodosCompletoDto() {
+    List<PatrocinadorCompletoDto> lista = patrocinadorRepo.buscarTodosCompletoDto();
+    if (lista.isEmpty()) {
+        throw new RuntimeException("Nenhum patrocinador cadastrado");
+    }
+
+    return lista;
+}
 }

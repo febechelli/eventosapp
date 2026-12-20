@@ -4,7 +4,8 @@
  */
 package br.com.eventoApp.controller;
 
-
+import br.com.eventoApp.dto.ParticipanteCompletoDto;
+import br.com.eventoApp.dto.ParticipanteDto;
 import br.com.eventoApp.model.Participante;
 import br.com.eventoApp.service.ParticipanteService;
 
@@ -30,11 +31,10 @@ import org.springframework.web.bind.annotation.RestController;
 @RequestMapping("/participantes")
 @RequiredArgsConstructor
 public class ParticipanteController {
-    
+
     private final ParticipanteService participanteService;
-    
-      
-   @PostMapping("/salvar")
+
+    @PostMapping("/salvar")
     public ResponseEntity<Participante> salvar(@Valid @RequestBody Participante participante) {
         Participante novoObj = participanteService.salvar(participante);
         return new ResponseEntity<>(novoObj, HttpStatus.CREATED);
@@ -62,5 +62,17 @@ public class ParticipanteController {
     public ResponseEntity<Participante> buscarId(@PathVariable Long id) {
         Participante novoObj = participanteService.buscarId(id);
         return new ResponseEntity<>(novoObj, HttpStatus.OK);
+    }
+
+    @GetMapping("/buscar_todos_dto")
+    public ResponseEntity<List<ParticipanteDto>> buscarTodosDto() {
+        List<ParticipanteDto> lista = participanteService.buscarTodosDto();
+        return new ResponseEntity<>(lista, HttpStatus.OK);
+    }
+
+    @GetMapping("/buscar_todos_completo_dto")
+    public ResponseEntity<List<ParticipanteCompletoDto>> buscarTodosCompletoDto() {
+        List<ParticipanteCompletoDto> lista = participanteService.buscarTodosCompletoDto();
+        return new ResponseEntity<>(lista, HttpStatus.OK);
     }
 }

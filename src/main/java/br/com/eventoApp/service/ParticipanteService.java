@@ -4,7 +4,8 @@
  */
 package br.com.eventoApp.service;
 
-
+import br.com.eventoApp.dto.ParticipanteCompletoDto;
+import br.com.eventoApp.dto.ParticipanteDto;
 import br.com.eventoApp.model.Participante;
 import br.com.eventoApp.repository.ParticipanteRepository;
 import java.util.List;
@@ -18,11 +19,10 @@ import org.springframework.stereotype.Service;
 @Service
 @RequiredArgsConstructor
 public class ParticipanteService {
-    
-    
+
     private final ParticipanteRepository participanteRepo;
-    
-        public Participante salvar(Participante participante) {
+
+    public Participante salvar(Participante participante) {
         return participanteRepo.save(participante);
     }
 
@@ -46,5 +46,22 @@ public class ParticipanteService {
     public Participante buscarId(Long id) {
         Participante obj = participanteRepo.findById(id).orElseThrow(() -> new RuntimeException("Participante não encontrado"));
         return obj;
+    }
+
+    public List<ParticipanteDto> buscarTodosDto() {
+        List<ParticipanteDto> lista = participanteRepo.buscarTodosDto();
+        if (lista.isEmpty()) {
+            throw new RuntimeException("Nenhum participante cadastrado");
+        }
+        return lista;
+    }
+
+    public List<ParticipanteCompletoDto> buscarTodosCompletoDto() {
+        List<ParticipanteCompletoDto> lista = participanteRepo.buscarTodosCompletoDto();
+        if (lista.isEmpty()) {
+            throw new RuntimeException("Nenhum participante cadastrado");
+        }
+
+        return lista;
     }
 }
