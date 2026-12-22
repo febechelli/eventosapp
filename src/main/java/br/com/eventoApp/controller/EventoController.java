@@ -79,4 +79,10 @@ public class EventoController {
         List<EventoCompletoDto> lista = eventoService.buscarTodosCompletoDto();
         return new ResponseEntity<>(lista, HttpStatus.OK);
     }
+
+    @GetMapping("/buscar/{campo}/{valor}")
+    public ResponseEntity<List<EventoCompletoDto>> buscarPorCampo(@PathVariable String campo, @PathVariable String valor) {
+        List<EventoCompletoDto> lista = eventoService.buscarPorCampo(campo, valor);
+        return new ResponseEntity<>(lista, HttpStatus.OK);
+    }
 }

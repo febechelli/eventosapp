@@ -41,5 +41,5 @@ public interface EquipeRepository extends JpaRepository<Equipe, Long> {
         LEFT JOIN e.evento ev
         """)
         List<EquipeDto> buscarTodosDto();
-
+      
 }

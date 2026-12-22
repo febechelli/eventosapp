@@ -41,4 +41,32 @@ public interface EventoRepository extends JpaRepository<Evento, Long> {
 """)
     List<EventoCompletoDto> buscarTodosCompletoDto();
 
+    @Query("""
+    SELECT new br.com.eventoApp.dto.EventoCompletoDto(
+        e.id,
+        e.nome,
+        e.descricao,
+        e.local,
+        e.capacidade,
+        e.data
+    )
+    FROM Evento e
+    WHERE e.id = :id
+""")
+    List<EventoCompletoDto> buscarPorId(Long id);
+
+    @Query("""
+    SELECT new br.com.eventoApp.dto.EventoCompletoDto(
+        e.id,
+        e.nome,
+        e.descricao,
+        e.local,
+        e.capacidade,
+        e.data
+    )
+    FROM Evento e
+    WHERE LOWER(e.local) LIKE LOWER(CONCAT('%', :local, '%'))
+""")
+    List<EventoCompletoDto> buscarPorLocal(String local);
+
 }

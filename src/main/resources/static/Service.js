@@ -1,35 +1,80 @@
 import Req from "./Req.js"
+import Mensagem from "./Mensagem.js"
 
 class Service {
 
-    constructor() {
-   this.req = new Req()
+    constructor(req) {
+        this.req = new Req()
     }
 
-    cadastrar(tabela) {
+async cadastrar(dados, tabela) {
 
-        const formulario = document.querySelector("#formCadastro")
+    try {
 
-        formulario.addEventListener("submit", async (evento) => {
+        const resultado = await this.req.cadastrar(dados, tabela)
+
+        return resultado
+
+    } catch (erro) {
+
+        console.error("Erro no Service:", erro)
+        throw erro
+
+    }
+
+}
+    
+
+    editar(tabela) {
+
+        const formularioEditar = document.querySelector("#formEditar")
+
+        formularioEditar.addEventListener("submit", async (evento) => {
 
             evento.preventDefault()
-            const dados = Object.fromEntries(new FormData(formulario))
-            const resultado = await this.req.cadastrar(dados, tabela)
-            formulario.reset()
-            alert("Objeto criado com sucesso!")
+
+            const dados = Object.fromEntries(new FormData(formularioEditar))
+            const id = dados.id_ingresso
+
+
+
+            console.log("DADOS:", dados)
+            console.log("ID:", id)
+            console.log("TABELA:", tabela)
+
+
+
+            const resultado = await this.req.editar(dados, id, tabela)
+
+            formularioEditar.reset()
+
+            console.log("EDITADO")
+
+            return Mensagem.ok(resultado)
         })
     }
 
-     editar() {
+    async excluir(tabela, id) {
 
-        this.formulario.addEventListener("submit", async (evento) => {
+        console.log("ID:", id)
+        console.log("TABELA:", tabela)
 
-            evento.preventDefault()
-            const dados = Object.fromEntries(new FormData(this.formulario))
-            const resultado = await this.req.editar(dados, this.tabela)
-            this.formulario.reset()
-            alert(resultado)
-        })
+        try {
+
+            const resultado = await this.req.excluir(id, tabela)
+
+            console.log("EXCLUÍDO")
+
+            return resultado
+
+        } catch (erro) {
+
+            console.error("Erro no Service:", erro)
+
+            throw erro
+
+        }
+
     }
 }
 

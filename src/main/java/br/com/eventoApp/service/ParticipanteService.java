@@ -64,4 +64,30 @@ public class ParticipanteService {
 
         return lista;
     }
+    
+       public List<ParticipanteCompletoDto> buscarPorCampo(String campo, String valor) {
+
+        List<ParticipanteCompletoDto> lista;
+
+        switch (campo) {
+
+            case "id" -> {
+                lista = participanteRepo.buscarPorId(Long.valueOf(valor));
+            }
+
+            case "cpf" -> {
+                lista = participanteRepo.buscarPorCpf(valor);
+            }
+
+            default -> {
+                throw new RuntimeException("Campo de pesquisa inválido");
+            }
+        }
+
+        if (lista.isEmpty()) {
+            throw new RuntimeException("Nenhum participante encontrado");
+        }
+
+        return lista;
+    }
 }

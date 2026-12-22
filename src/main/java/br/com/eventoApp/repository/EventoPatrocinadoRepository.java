@@ -32,6 +32,6 @@ public interface EventoPatrocinadoRepository extends JpaRepository<EventoPatroci
     JOIN ep.evento e
     JOIN ep.patrocinador p
 """)
-    List<EventoPatrocinadoCompletoDto> buscarTodosCompletos();
+    List<EventoPatrocinadoCompletoDto> buscarTodosCompletoDto();
 
 }

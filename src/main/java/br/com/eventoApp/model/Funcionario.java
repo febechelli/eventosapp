@@ -48,7 +48,7 @@ public class Funcionario {
 
     @Column(nullable = false, length = 45, unique = true)
     @NotBlank
-    @Email
+    @Email(message = "Email deve ser único")
     private String email;
 
     @Column(nullable = false, length = 11, unique = true)

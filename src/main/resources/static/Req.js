@@ -26,10 +26,14 @@ class Req {
 
             throw new Error("Erro ao cadastrar: " + resposta.status)
         }
+
+        return resposta.status === 204
     }
 
 
     async editar(obj, id, tabela) {
+
+        console.log("REQ RECEBEU:", obj, id, tabela)
 
         const resposta = await fetch(`${this.url}/${tabela}/editar/${id}`, {
 
@@ -54,16 +58,14 @@ class Req {
     async excluir(id, tabela) {
 
         const resposta = await fetch(`${this.url}/${tabela}/excluir/${id}`, {
-
             method: "DELETE"
-
         })
 
         if (!resposta.ok) {
             throw new Error("Erro ao excluir: " + resposta.status)
         }
 
-        return await resposta.text()
+        return resposta.status === 204
     }
 
 
@@ -85,6 +87,17 @@ class Req {
 
         if (!resposta.ok) {
             throw new Error("Erro ao buscar ID: " + resposta.status)
+        }
+
+        return await resposta.json()
+    }
+
+    async buscarPorCampo(tabela, campo, valor) {
+
+        const resposta = await fetch(`${this.url}/${tabela}/buscar/${campo}/${valor}`)
+
+        if (!resposta.ok) {
+            throw new Error("Erro ao buscar por campo: " + resposta.status)
         }
 
         return await resposta.json()

@@ -78,4 +78,42 @@ public interface IngressoRepository extends JpaRepository<Ingresso, Long> {
        LEFT JOIN i.evento e
        """)
     List<IngressoCompletoDto> buscarTodosCompletoDto();
+
+    @Query("""
+    SELECT new br.com.eventoApp.dto.IngressoCompletoDto(
+        i.id,
+        i.tipo,
+        i.valor,
+        i.disponibilidade,
+        i.numero,
+        i.participante.id,
+        i.participante.nome,
+        i.participante.cpf,
+        i.evento.id,
+        i.evento.nome
+    )
+    FROM Ingresso i
+    WHERE i.id = :id
+""")
+    List<IngressoCompletoDto> buscarPorId(Long id);
+
+    @Query("""
+    SELECT new br.com.eventoApp.dto.IngressoCompletoDto(
+        i.id,
+        i.tipo,
+        i.valor,
+        i.disponibilidade,
+        i.numero,
+        p.id,
+        p.nome,
+        p.cpf,
+        e.id,
+        e.nome
+    )
+    FROM Ingresso i
+    LEFT JOIN i.participante p
+    LEFT JOIN i.evento e
+    WHERE i.numero = :numero
+""")
+    List<IngressoCompletoDto> buscarPorNumero(String numero);
 }

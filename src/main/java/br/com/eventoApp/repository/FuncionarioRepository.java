@@ -22,7 +22,7 @@ public interface FuncionarioRepository extends JpaRepository<Funcionario, Long> 
     @Query("""
        SELECT new br.com.eventoApp.dto.FuncionarioDto(
            f.nome,
-           f.email,
+           f.email, 
            f.telefone,
            f.cpf,
            f.nascimento,
@@ -51,4 +51,39 @@ public interface FuncionarioRepository extends JpaRepository<Funcionario, Long> 
        """)
     List<FuncionarioCompletoDto> buscarTodosCompletoDto();
 
+    @Query("""
+    SELECT new br.com.eventoApp.dto.FuncionarioCompletoDto(
+        f.id,
+        f.nome,
+        f.email,
+        f.telefone,
+        f.cpf,
+        f.nascimento,
+        f.setor,
+        e.id,
+        e.nome
+    )
+    FROM Funcionario f
+    LEFT JOIN f.equipe e
+    WHERE f.id = :id
+""")
+    List<FuncionarioCompletoDto> buscarPorId(Long id);
+
+    @Query("""
+    SELECT new br.com.eventoApp.dto.FuncionarioCompletoDto(
+        f.id,
+        f.nome,
+        f.email,
+        f.telefone,
+        f.cpf,
+        f.nascimento,
+        f.setor,
+        e.id,
+        e.nome
+    )
+    FROM Funcionario f
+    LEFT JOIN f.equipe e
+    WHERE f.cpf = :cpf
+""")
+    List<FuncionarioCompletoDto> buscarPorCpf(String cpf);
 }

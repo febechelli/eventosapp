@@ -47,23 +47,48 @@ public class PatrocinadorService {
         Patrocinador obj = patrocinadorRepo.findById(id).orElseThrow(() -> new RuntimeException("Patrocinador não encontrado"));
         return obj;
     }
-    
+
     public List<PatrocinadorDto> buscarTodosDto() {
-    List<PatrocinadorDto> lista = patrocinadorRepo.buscarTodosDto();
-    if (lista.isEmpty()) {
-        throw new RuntimeException("Nenhum patrocinador cadastrado");
+        List<PatrocinadorDto> lista = patrocinadorRepo.buscarTodosDto();
+        if (lista.isEmpty()) {
+            throw new RuntimeException("Nenhum patrocinador cadastrado");
+        }
+
+        return lista;
     }
 
-    return lista;
-}
+    public List<PatrocinadorCompletoDto> buscarTodosCompletoDto() {
+        List<PatrocinadorCompletoDto> lista = patrocinadorRepo.buscarTodosCompletoDto();
+        if (lista.isEmpty()) {
+            throw new RuntimeException("Nenhum patrocinador cadastrado");
+        }
 
-
-public List<PatrocinadorCompletoDto> buscarTodosCompletoDto() {
-    List<PatrocinadorCompletoDto> lista = patrocinadorRepo.buscarTodosCompletoDto();
-    if (lista.isEmpty()) {
-        throw new RuntimeException("Nenhum patrocinador cadastrado");
+        return lista;
     }
 
-    return lista;
-}
+    public List<PatrocinadorCompletoDto> buscarPorCampo(String campo, String valor) {
+
+        List<PatrocinadorCompletoDto> lista;
+
+        switch (campo) {
+
+            case "id" -> {
+                lista = patrocinadorRepo.buscarPorId(Long.valueOf(valor));
+            }
+
+            case "cnpj" -> {
+                lista = patrocinadorRepo.buscarPorCnpj(valor);
+            }
+
+            default -> {
+                throw new RuntimeException("Campo de pesquisa inválido");
+            }
+        }
+
+        if (lista.isEmpty()) {
+            throw new RuntimeException("Nenhum patrocinador encontrado");
+        }
+
+        return lista;
+    }
 }

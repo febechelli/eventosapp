@@ -25,7 +25,6 @@ public class IngressoGestaoController {
 
     @GetMapping("/{eventoId}")
     public IngressoGestaoDto consultarIngressos(@PathVariable Long eventoId) {
-
         return ingressoGestaoService.consultarIngressos(eventoId);
     }
 }

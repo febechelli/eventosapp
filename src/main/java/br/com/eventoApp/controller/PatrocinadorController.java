@@ -75,4 +75,10 @@ public class PatrocinadorController {
         List<PatrocinadorCompletoDto> lista = patrocinadorService.buscarTodosCompletoDto();
         return new ResponseEntity<>(lista, HttpStatus.OK);
     }
+    
+       @GetMapping("/buscar/{campo}/{valor}")
+    public ResponseEntity<List<PatrocinadorCompletoDto>> buscarPorCampo(@PathVariable String campo, @PathVariable String valor) {
+        List<PatrocinadorCompletoDto> lista = patrocinadorService.buscarPorCampo(campo, valor);
+        return new ResponseEntity<>(lista, HttpStatus.OK);
+    }
 }

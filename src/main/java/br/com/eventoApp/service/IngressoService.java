@@ -45,10 +45,15 @@ public class IngressoService {
         return ingressoRepo.save(novoIngresso);
     }
 
-    public Ingresso editar(Ingresso ingresso, Long id) {
-        Ingresso obj = ingressoRepo.findById(id).orElseThrow(() -> new RuntimeException("Ingresso não encontrado"));
-        return obj;
-    }
+public Ingresso editar(IngressoCompletoDto ingresso, Long id) {
+
+    Ingresso obj = ingressoRepo.findById(id).orElseThrow(() -> new RuntimeException("Ingresso não encontrado"));
+    String cpf = ingresso.getParticipante_cpf();
+    Participante participante = participanteRepo.findByCpf(cpf).orElseThrow(() -> new RuntimeException("Participante não encontrado"));
+    obj.setParticipante(participante);
+
+    return ingressoRepo.save(obj);
+}
 
     public void excluir(Long id) {
         ingressoRepo.deleteById(id);
@@ -88,4 +93,30 @@ public class IngressoService {
 
         return lista;
     }
+    
+    public List<IngressoCompletoDto> buscarPorCampo(String campo, String valor) {
+
+    List<IngressoCompletoDto> lista;
+
+    switch (campo) {
+
+        case "id" -> {
+            lista = ingressoRepo.buscarPorId(Long.valueOf(valor));
+        }
+
+        case "numero" -> {
+            lista = ingressoRepo.buscarPorNumero(valor);
+        }
+
+        default -> {
+            throw new RuntimeException("Campo de pesquisa inválido");
+        }
+    }
+
+    if (lista.isEmpty()) {
+        throw new RuntimeException("Nenhum ingresso encontrado");
+    }
+
+    return lista;
+}
 }

@@ -8,6 +8,7 @@ import br.com.eventoApp.dto.PatrocinadorCompletoDto;
 import br.com.eventoApp.dto.PatrocinadorDto;
 import br.com.eventoApp.model.Patrocinador;
 import java.util.List;
+import java.util.Optional;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.stereotype.Repository;
@@ -19,6 +20,8 @@ import org.springframework.stereotype.Repository;
 @Repository
 public interface PatrocinadorRepository extends JpaRepository<Patrocinador, Long> {
 
+       Optional<Patrocinador> findByCnpj(String cnpj);
+       
     @Query("""
        SELECT new br.com.eventoApp.dto.PatrocinadorDto(
            p.id,
@@ -42,4 +45,31 @@ public interface PatrocinadorRepository extends JpaRepository<Patrocinador, Long
        """)
     List<PatrocinadorCompletoDto> buscarTodosCompletoDto();
 
+    @Query("""
+    SELECT new br.com.eventoApp.dto.PatrocinadorCompletoDto(
+        p.id,
+        p.nome,
+        p.email,
+        p.telefone,
+        p.cnpj,
+        p.responsavel
+    )
+    FROM Patrocinador p
+    WHERE p.id = :id
+""")
+    List<PatrocinadorCompletoDto> buscarPorId(Long id);
+
+    @Query("""
+    SELECT new br.com.eventoApp.dto.PatrocinadorCompletoDto(
+        p.id,
+        p.nome,
+        p.email,
+        p.telefone,
+        p.cnpj,
+        p.responsavel
+    )
+    FROM Patrocinador p
+    WHERE p.cnpj = :cnpj
+""")
+    List<PatrocinadorCompletoDto> buscarPorCnpj(String cnpj);
 }

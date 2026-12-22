@@ -1,5 +1,7 @@
 import Combo from "./Combo.js"
 import Service from "./Service.js"
+import Req from "./Req.js"
+import Mensagem from "./Mensagem.js"
 
 class Paginas {
 
@@ -10,6 +12,8 @@ class Paginas {
         this.elementoFooter = document.querySelector("footer")
         this.combo = new Combo()
         this.service = new Service()
+        this.req = new Req()
+
     }
 
 
@@ -128,97 +132,680 @@ class Paginas {
     }
 
 
-    listar() {
+    async listar() {
 
         this.conteudo.innerHTML = `
         <h2>Listar</h2>
-        <form action="" method="GET">
-        <select id="opcao" name="opcao" required>
-            <option value="" disabled selected>Selecione</option>
-            <option value="opcao1">Eventos</option>
-            <option value="opcao2">Participantes</option>
-            <option value="opcao3">Patrocinadores</option>
-            <option value="opcao3">Ingressos</option>
-            <option value="opcao3">Funcionários</option>
-        </select>
-        <button type="submit">Listar</button>
+
+        <form id="formListar">
+
+            <select id="opcao" name="opcao" required>
+                <option value="" disabled selected>Selecione</option>
+                <option value="eventos">Eventos</option>
+                <option value="participantes">Participantes</option>
+                <option value="patrocinadores">Patrocinadores</option>
+                <option value="ingressos">Ingressos</option>
+                <option value="funcionarios">Funcionários</option>
+            </select>
+
+            <button type="submit">Listar</button>
+
         </form>
+
         <table id="tabelaListagem">
-            <thead>
-                <tr>
-                    <th>Nome</th>
-                    <th>Descrição</th>
-                    <th>Local</th>
-                    <th>Capacidade</th>
-                    <th>Data</th>
-                </tr>
-            </thead>
-            <tbody>
-                <!-- Dados da tabela serão preenchidos dinamicamente -->
-            </tbody>
+
+            <thead></thead>
+
+            <tbody></tbody>
+
         </table>
-          <button type="button" data-pagina="editar" data-destino="editar">Editar</button>
-          <button type="button" data-pagina="excluir" data-destino="excluir">Excluir</button>
-        `
+
+        <button type="button" data-pagina="editar" data-destino="editar">
+            Editar
+        </button>
+
+        <button type="button" data-destino="excluir">
+            Excluir
+        </button>
+    `
+
+        const form = document.getElementById("formListar")
+
+        form.addEventListener("submit", async (event) => {
+
+            event.preventDefault()
+
+            const dados = Object.fromEntries(new FormData(form))
+
+            const opcao = dados.opcao
+
+            this.tabelaSelecionada = opcao
+            this.idSelecionado = null
+
+            let lista
+
+            try {
+
+                lista = await this.req.buscarTodos(opcao)
+
+            } catch (erro) {
+
+                console.error(erro)
+
+                Mensagem.erro("Não foi possível buscar os registros.")
+
+                return
+            }
+
+            const tabela = document.getElementById("tabelaListagem")
+            const thead = tabela.querySelector("thead")
+            const tbody = tabela.querySelector("tbody")
+
+            thead.innerHTML = ""
+            tbody.innerHTML = ""
+
+            switch (opcao) {
+
+                case "eventos": {
+
+                    thead.innerHTML = `
+                    <tr>
+                        <th>ID</th>
+                        <th>Nome</th>
+                        <th>Descrição</th>
+                        <th>Local</th>
+                        <th>Capacidade</th>
+                        <th>Data do Evento</th>
+                    </tr>
+                `
+
+                    lista.forEach(element => {
+
+                        tbody.innerHTML += `
+                        <tr data-id="${element.id}">
+                            <td>${element.id}</td>
+                            <td>${element.nome}</td>
+                            <td>${element.descricao}</td>
+                            <td>${element.local}</td>
+                            <td>${element.capacidade}</td>
+                            <td>${element.data}</td>
+                        </tr>
+                    `
+
+                    })
+
+                    break
+                }
+
+                case "participantes": {
+
+                    thead.innerHTML = `
+                    <tr>
+                        <th>ID</th>
+                        <th>Nome</th>
+                        <th>Email</th>
+                        <th>Telefone</th>
+                        <th>CPF</th>
+                        <th>Nascimento</th>
+                    </tr>
+                `
+
+                    lista.forEach(element => {
+
+                        tbody.innerHTML += `
+                        <tr data-id="${element.id}">
+                            <td>${element.id}</td>
+                            <td>${element.nome}</td>
+                            <td>${element.email}</td>
+                            <td>${element.telefone}</td>
+                            <td>${element.cpf}</td>
+                            <td>${element.nascimento}</td>
+                        </tr>
+                    `
+
+                    })
+
+                    break
+                }
+
+                case "patrocinadores": {
+
+                    thead.innerHTML = `
+                    <tr>
+                        <th>ID</th>
+                        <th>Nome</th>
+                        <th>Email</th>
+                        <th>Telefone</th>
+                        <th>CNPJ</th>
+                        <th>Responsável</th>
+                    </tr>
+                `
+
+                    lista.forEach(element => {
+
+                        tbody.innerHTML += `
+                        <tr data-id="${element.id}">
+                            <td>${element.id}</td>
+                            <td>${element.nome}</td>
+                            <td>${element.email}</td>
+                            <td>${element.telefone}</td>
+                            <td>${element.cnpj}</td>
+                            <td>${element.responsavel}</td>
+                        </tr>
+                    `
+
+                    })
+
+                    break
+                }
+
+                case "ingressos": {
+
+                    thead.innerHTML = `
+                    <tr>
+                        <th>ID</th>
+                        <th>Tipo</th>
+                        <th>Valor</th>
+                        <th>Disponibilidade</th>
+                        <th>Número</th>
+                        <th>Participante</th>
+                        <th>Evento</th>
+                    </tr>
+                `
+
+                    lista.forEach(element => {
+
+                        tbody.innerHTML += `
+                        <tr data-id="${element.id}">
+                            <td>${element.id}</td>
+                            <td>${element.tipo}</td>
+                            <td>${element.valor}</td>
+                            <td>${element.disponibilidade}</td>
+                            <td>${element.numero}</td>
+                            <td>${element.participante_nome}</td>
+                            <td>${element.evento_nome}</td>
+                        </tr>
+                    `
+
+                    })
+
+                    break
+                }
+
+                case "funcionarios": {
+
+                    thead.innerHTML = `
+                    <tr>
+                        <th>ID</th>
+                        <th>Nome</th>
+                        <th>Email</th>
+                        <th>Telefone</th>
+                        <th>CPF</th>
+                        <th>Nascimento</th>
+                        <th>Setor</th>
+                        <th>Equipe</th>
+                    </tr>
+                `
+
+                    lista.forEach(element => {
+
+                        tbody.innerHTML += `
+                        <tr data-id="${element.id}">
+                            <td>${element.id}</td>
+                            <td>${element.nome}</td>
+                            <td>${element.email}</td>
+                            <td>${element.telefone}</td>
+                            <td>${element.cpf}</td>
+                            <td>${element.nascimento}</td>
+                            <td>${element.setor}</td>
+                            <td>${element.equipe_nome}</td>
+                        </tr>
+                    `
+
+                    })
+
+                    break
+                }
+
+            }
+
+        })
+
+        // SELEÇÃO DA LINHA
+
+        const tbody = document.querySelector("#tabelaListagem tbody")
+
+        this.idSelecionado = null
+
+        tbody.addEventListener("click", (event) => {
+
+            const linha = event.target.closest("tr")
+
+            if (!linha) return
+
+            if (linha.classList.contains("selecionada")) {
+
+                linha.classList.remove("selecionada")
+                this.idSelecionado = null
+
+            } else {
+
+                tbody.querySelectorAll("tr").forEach(tr => {
+                    tr.classList.remove("selecionada")
+                })
+
+                linha.classList.add("selecionada")
+                this.idSelecionado = linha.dataset.id
+
+            }
+
+            console.log("ID selecionado:", this.idSelecionado)
+
+        })
+
+        // BOTÃO EDITAR
+
+        const botaoEditar = document.querySelector('[data-destino="editar"]')
+
+        botaoEditar.addEventListener("click", () => {
+
+            if (!this.tabelaSelecionada) {
+                Mensagem.validacao("Selecione algum registro para editar!")
+                return
+            }
+
+            if (!this.idSelecionado) {
+                Mensagem.validacao("Selecione um registro para editar!")
+                return
+            }
+
+            console.log("Editar registro:", this.tabelaSelecionada, this.idSelecionado)
+
+        })
+
+        // BOTÃO EXCLUIR
+
+        const botaoExcluir = document.querySelector('[data-destino="excluir"]')
+
+        botaoExcluir.addEventListener("click", () => {
+
+            if (!this.tabelaSelecionada) {
+                Mensagem.erro("Selecione algum registro para excluir!")
+                return
+            }
+
+            if (!this.idSelecionado) {
+                Mensagem.erro("Selecione algum registro para excluir!")
+                return
+            }
+
+            this.excluir(this.tabelaSelecionada, () => this.listar())
+
+        })
+
     }
 
-    procurar() {
+
+    async procurar() {
 
         this.conteudo.innerHTML = `
         <h2>Procurar</h2>
-        <form action="" method="GET">
-        <select id="opcao" name="opcao" required>
-            <option value="" disabled selected>Selecione</option>
-                  <option value="opcao1">Eventos</option>
-            <option value="opcao2">Participantes</option>
-            <option value="opcao3">Patrocinadores</option>
-            <option value="opcao4">Ingressos</option>
-            <option value="opcao5">Funcionários</option>
-        </select>
-        <select id="opcao" name="opcao" required>
-            <option value="" disabled selected>Selecione</option>
-            <option value="opcao1">ID</option>
-            <option value="opcao2">Nome</option>
-            <option value="opcao3">Local</option>
-            <option value="opcao4">CPF</option>
-            <option value="opcao5">Empresa</option>
-            <option value="opcao6">CNPJ</option>
-            <option value="opcao7">Número</option>
-        </select>
-        <input type="text" name="variavel" placeholder="Digite sua pesquisa">
-        <button type="submit">Listar</button>
-        </form>
-        <table id="tabelaListagem">
-            <thead>
-                <tr>
-                    <th>Nome</th>
-                    <th>Descrição</th>
-                    <th>Local</th>
-                    <th>Capacidade</th>
-                    <th>Data</th>
-                </tr>
-            </thead>
-            <tbody>
-            </tbody>
 
+        <form action="" method="GET" id="formProcurar">
+
+            <select id="entidade" name="entidade" required>
+                <option value="" disabled selected>Selecione a entidade</option>
+                <option value="eventos">Eventos</option>
+                <option value="participantes">Participantes</option>
+                <option value="patrocinadores">Patrocinadores</option>
+                <option value="ingressos">Ingressos</option>
+                <option value="funcionarios">Funcionários</option>
+            </select>
+
+            <select id="campo" name="campo" required>
+                <option value="" disabled selected>Selecione o campo</option>
+                <option value="id">ID</option>
+                <option value="local">Local</option>
+                <option value="cpf">CPF</option>
+                <option value="cnpj">CNPJ</option>
+            </select>
+
+            <input type="text" id="variavel" name="variavel"
+                   placeholder="Digite sua pesquisa" required>
+
+            <button type="submit">Procurar</button>
+
+        </form>
+
+        <table id="tabelaListagem">
+            <thead></thead>
+            <tbody></tbody>
         </table>
-         <button type="button" data-pagina="editar" data-destino="editar">Editar</button>
-          <button type="button" data-pagina="excluir" data-destino="excluir">Excluir</button>
+
+        <button type="button" data-pagina="editar" data-destino="editar">
+            Editar
+        </button>
+
+        <button type="button" data-destino="excluir">
+            Excluir
+        </button>
+    `
+
+        const campos = {
+            eventos: ["id", "local"],
+            participantes: ["id", "cpf"],
+            funcionarios: ["id", "cpf"],
+            patrocinadores: ["id", "cnpj"],
+            ingressos: ["id", "numero"]
+        }
+
+        let lista
+        const entidade = document.getElementById("entidade")
+        const campo = document.getElementById("campo")
+        const variavel = document.getElementById("variavel")
+
+        entidade.addEventListener("change", () => {
+
+            campo.innerHTML = `
+            <option value="" disabled selected>Selecione o campo</option>
         `
+
+            campos[entidade.value].forEach(element => {
+
+                campo.innerHTML += `
+                <option value="${element}">${element.toUpperCase()}</option>
+            `
+
+            })
+
+        })
+
+        const form = document.getElementById("formProcurar")
+
+        form.addEventListener("submit", async (event) => {
+
+            event.preventDefault()
+
+            const entidadeSel = entidade.value
+            const campoSel = campo.value
+            const valorPesq = variavel.value
+
+            try {
+
+                lista = await this.req.buscarPorCampo(
+                    entidadeSel,
+                    campoSel,
+                    valorPesq
+                )
+
+            } catch (erro) {
+
+                console.error(erro)
+
+                Mensagem.erro("Não foi possível realizar a pesquisa.")
+
+                return
+            }
+
+            const tabela = document.getElementById("tabelaListagem")
+            const thead = tabela.querySelector("thead")
+            const tbody = tabela.querySelector("tbody")
+
+            thead.innerHTML = ""
+            tbody.innerHTML = ""
+
+            const dados = Array.isArray(lista) ? lista : [lista]
+
+            switch (entidadeSel) {
+
+                case "eventos": {
+
+                    thead.innerHTML = `
+                    <tr>
+                        <th>ID</th>
+                        <th>Nome</th>
+                        <th>Descrição</th>
+                        <th>Local</th>
+                        <th>Capacidade</th>
+                        <th>Data do Evento</th>
+                    </tr>
+                `
+
+                    dados.forEach(element => {
+
+                        tbody.innerHTML += `
+                        <tr data-id="${element.id}">
+                            <td>${element.id}</td>
+                            <td>${element.nome}</td>
+                            <td>${element.descricao}</td>
+                            <td>${element.local}</td>
+                            <td>${element.capacidade}</td>
+                            <td>${element.data}</td>
+                        </tr>
+                    `
+
+                    })
+
+                    break
+                }
+
+                case "participantes": {
+
+                    thead.innerHTML = `
+                    <tr>
+                        <th>ID</th>
+                        <th>Nome</th>
+                        <th>Email</th>
+                        <th>Telefone</th>
+                        <th>CPF</th>
+                        <th>Nascimento</th>
+                    </tr>
+                `
+
+                    dados.forEach(element => {
+
+                        tbody.innerHTML += `
+                        <tr data-id="${element.id}">
+                            <td>${element.id}</td>
+                            <td>${element.nome}</td>
+                            <td>${element.email}</td>
+                            <td>${element.telefone}</td>
+                            <td>${element.cpf}</td>
+                            <td>${element.nascimento}</td>
+                        </tr>
+                    `
+
+                    })
+
+                    break
+                }
+
+                case "patrocinadores": {
+
+                    thead.innerHTML = `
+                    <tr>
+                        <th>ID</th>
+                        <th>Nome</th>
+                        <th>Email</th>
+                        <th>Telefone</th>
+                        <th>CNPJ</th>
+                        <th>Responsável</th>
+                    </tr>
+                `
+
+                    dados.forEach(element => {
+
+                        tbody.innerHTML += `
+                        <tr data-id="${element.id}">
+                            <td>${element.id}</td>
+                            <td>${element.nome}</td>
+                            <td>${element.email}</td>
+                            <td>${element.telefone}</td>
+                            <td>${element.cnpj}</td>
+                            <td>${element.responsavel}</td>
+                        </tr>
+                    `
+
+                    })
+
+                    break
+                }
+
+                case "ingressos": {
+
+                    thead.innerHTML = `
+                    <tr>
+                        <th>ID</th>
+                        <th>Tipo</th>
+                        <th>Valor</th>
+                        <th>Disponibilidade</th>
+                        <th>Número</th>
+                        <th>Participante</th>
+                        <th>Evento</th>
+                    </tr>
+                `
+
+                    dados.forEach(element => {
+
+                        tbody.innerHTML += `
+                        <tr data-id="${element.id}">
+                            <td>${element.id}</td>
+                            <td>${element.tipo}</td>
+                            <td>${element.valor}</td>
+                            <td>${element.disponibilidade}</td>
+                            <td>${element.numero}</td>
+                            <td>${element.participante_nome}</td>
+                            <td>${element.evento_nome}</td>
+                        </tr>
+                    `
+
+                    })
+
+                    break
+                }
+
+                case "funcionarios": {
+
+                    thead.innerHTML = `
+                    <tr>
+                        <th>ID</th>
+                        <th>Nome</th>
+                        <th>Email</th>
+                        <th>Telefone</th>
+                        <th>CPF</th>
+                        <th>Nascimento</th>
+                        <th>Setor</th>
+                        <th>Equipe</th>
+                    </tr>
+                `
+
+                    dados.forEach(element => {
+
+                        tbody.innerHTML += `
+                        <tr data-id="${element.id}">
+                            <td>${element.id}</td>
+                            <td>${element.nome}</td>
+                            <td>${element.email}</td>
+                            <td>${element.telefone}</td>
+                            <td>${element.cpf}</td>
+                            <td>${element.nascimento}</td>
+                            <td>${element.setor}</td>
+                            <td>${element.equipe_nome}</td>
+                        </tr>
+                    `
+
+                    })
+
+                    break
+                }
+
+            }
+
+        })
+
+
+        // SELEÇÃO DA LINHA
+
+        const tbody = document.querySelector("#tabelaListagem tbody")
+
+        this.idSelecionado = null
+
+        tbody.addEventListener("click", (event) => {
+
+            const linha = event.target.closest("tr")
+
+            if (!linha) return
+
+            if (linha.classList.contains("selecionada")) {
+
+                linha.classList.remove("selecionada")
+                this.idSelecionado = null
+
+            } else {
+
+                tbody.querySelectorAll("tr").forEach(tr => {
+                    tr.classList.remove("selecionada")
+                })
+
+                linha.classList.add("selecionada")
+                this.idSelecionado = linha.dataset.id
+
+            }
+
+            console.log("ID selecionado:", this.idSelecionado)
+
+        })
+
+        // BOTÃO EDITAR
+
+        const botaoEditar = document.querySelector('[data-destino="editar"]')
+
+        botaoEditar.addEventListener("click", () => {
+
+            if (!this.tabelaSelecionada) {
+                Mensagem.validacao("Selecione algum registro para editar!")
+                return
+            }
+
+            if (!this.idSelecionado) {
+                Mensagem.validacao("Selecione um registro para editar!")
+                return
+            }
+
+            console.log("Editar registro:", this.tabelaSelecionada, this.idSelecionado)
+
+        })
+
+        // BOTÃO EXCLUIR
+
+        const botaoExcluir = document.querySelector('[data-destino="excluir"]')
+
+        botaoExcluir.addEventListener("click", () => {
+
+            if (!this.tabelaSelecionada) {
+                Mensagem.validacao("Selecione algum registro para excluir!")
+                return
+            }
+
+            if (!this.idSelecionado) {
+                Mensagem.validacao("Selecione algum registro para excluir!")
+                return
+            }
+
+            this.excluir(this.tabelaSelecionada, () => this.procurar())
+
+        })
+
     }
 
-    eventosPatrocinados() {
+
+    async eventosPatrocinados() {
 
         this.conteudo.innerHTML = `
         <h2>Eventos Patrocinados</h2>
         <table id="tabelaListagem">
             <thead>
                 <tr>
-                    <th>Nome</th>
-                    <th>Descrição</th>
-                    <th>Local</th>
-                    <th>Capacidade</th>
-                    <th>Data</th>
                 </tr>
             </thead>
             <tbody>
@@ -227,58 +814,312 @@ class Paginas {
         </table>
         <button type="button" data-pagina="formPatrocinarEvento" data-destino="formPatrocinarEvento">Patrocinar Evento</button>
         `
+
+        const tabela = document.getElementById("tabelaListagem")
+
+        const thead = tabela.querySelector("thead")
+        const tbody = tabela.querySelector("tbody")
+
+        thead.innerHTML = ""
+        tbody.innerHTML = ""
+
+        const lista = await this.req.buscarTodos("eventos_patrocinadores")
+        if (!Array.isArray(lista)) { }
+
+        const dados = Array.isArray(lista) ? lista : [lista]
+
+        thead.innerHTML = `
+                        <tr>
+                            <th>ID</th>
+                            <th>Evento</th>
+                            <th>Patrocinador</th>
+                            <th>CNPJ</th>
+                            <th>Valor</th>
+                        </tr>
+                    `
+
+        dados.forEach(element => {
+
+            tbody.innerHTML += `
+                            <tr data-id="${element.id}">
+                            <td>${element.id}</td>
+                                <td>${element.evento_nome}</td>
+                                <td>${element.patrocinador_nome}</td>
+                                <td>${element.patrocinador_cnpj}</td>
+                                <td>${element.valor}</td>
+                            </tr>
+                        `
+
+        })
+
     }
 
     transferirIngressos() {
 
         this.conteudo.innerHTML = `
         <h2>Transferir Ingressos</h2>
-        <form action="" method="GET">
-        <input type="text" id="ingresso" name="ingresso" min="1" placeholder="Número do ingresso" required>
-        <input type="text" id="destinatario" name="destinatario" placeholder="CPF do destinatário" required>
-        <button type="submit">Transferir</button>
-        </form>
+         <form id="formEditar">
+        <input type="number" name="id_ingresso" id="id_ingresso" placeholder="ID do Ingresso" required>
+        <input type="text" name="participante_cpf" id="participante_cpf" placeholder="CPF do participante" required>
+        <button id="formTransferirIngresso" type="submit">Transferir</button>
+    </form>
         `
+        this.service.editar("ingressos")
     }
 
-    usuarios() {
+    async usuarios() {
 
         this.conteudo.innerHTML = `
         <h2>Usuários</h2>
-        <form action="" method="GET">
-        <select id="opcao" name="opcao" required>
-            <option value="" disabled selected>Selecione</option>
-                  <option value="opcao1">ID</option>
-            <option value="opcao2">Nome</option>
-            <option value="opcao3">Email</option>
-        </select>
-        <input type="text" name="variavel" placeholder="Digite sua pesquisa">
-        <button type="submit">Listar</button>
+
+        <form id="formUsuarios">
+
+            <select id="campo" name="campo" required>
+                <option value="" disabled selected>Selecione</option>
+                <option value="id">ID</option>
+                <option value="email">Email</option>
+            </select>
+
+            <input type="text" name="variavel"
+                   placeholder="Digite sua pesquisa" required>
+
+            <button type="submit">Listar</button>
+
         </form>
+
         <table id="tabelaListagem">
+
             <thead>
                 <tr>
-                    <th>Nome</th>
-                    <th>Descrição</th>
-                    <th>Local</th>
-                    <th>Capacidade</th>
-                    <th>Data</th>
+                    <th>ID</th>
+                    <th>Email</th>
+                    <th>Tipo</th>
                 </tr>
             </thead>
-            <tbody>
-            </tbody>
+
+            <tbody></tbody>
 
         </table>
-        <button type="button" data-pagina="formUsuario" data-destino="formUsuario">Cadastrar</button>
-         <button type="button" data-pagina="editar" data-destino="editar">Editar</button>
-          <button type="button" data-pagina="excluir" data-destino="excluir">Excluir</button>
-        `
+
+        <button type="button" data-pagina="formUsuario" data-destino="formUsuario">
+            Cadastrar
+        </button>
+
+        <button type="button" data-pagina="editar" data-destino="editar">
+            Editar
+        </button>
+
+        <button type="button" data-destino="excluir">
+            Excluir
+        </button>
+    `
+
+        const form = this.conteudo.querySelector("#formUsuarios")
+        const tabela = this.conteudo.querySelector("#tabelaListagem")
+        const tbody = tabela.querySelector("tbody")
+
+        this.tabelaSelecionada = "usuarios"
+        this.idSelecionado = null
+
+        // PESQUISAR USUÁRIOS
+        form.addEventListener("submit", async (event) => {
+
+            event.preventDefault()
+
+            const dados = Object.fromEntries(new FormData(form))
+
+            let lista
+
+            this.idSelecionado = null
+
+            try {
+
+                lista = await this.req.buscarPorCampo(
+                    "usuarios",
+                    dados.campo,
+                    dados.variavel
+                )
+
+            } catch (erro) {
+
+                console.error("Erro na consulta:", erro)
+                Mensagem.erro("Não foi possível realizar a pesquisa.")
+                return
+
+            }
+
+            tbody.innerHTML = ""
+
+            const usuarios = Array.isArray(lista) ? lista : (lista ? [lista] : [])
+
+            if (usuarios.length === 0) {
+                Mensagem.validacao("Nenhum usuário encontrado.")
+                return
+            }
+
+            usuarios.forEach(element => {
+
+                tbody.innerHTML += `
+                <tr data-id="${element.id}">
+                    <td>${element.id}</td>
+                    <td>${element.email}</td>
+                    <td>${element.tipo}</td>
+                </tr>
+            `
+
+            })
+
+        })
+
+        // SELECIONAR LINHA
+        tbody.addEventListener("click", (event) => {
+
+            const linha = event.target.closest("tr")
+
+            if (!linha) return
+
+            if (linha.classList.contains("selecionada")) {
+
+                linha.classList.remove("selecionada")
+                this.idSelecionado = null
+
+            } else {
+
+                tbody.querySelectorAll("tr").forEach(tr => {
+                    tr.classList.remove("selecionada")
+                })
+
+                linha.classList.add("selecionada")
+                this.idSelecionado = linha.dataset.id
+
+            }
+
+            console.log("ID selecionado:", this.idSelecionado)
+
+        })
+
+        // BOTÃO EDITAR
+        const botaoEditar = this.conteudo.querySelector('[data-destino="editar"]')
+
+        botaoEditar.addEventListener("click", () => {
+
+            if (!this.idSelecionado) {
+                Mensagem.validacao("Selecione um usuário antes de editar!")
+                return
+            }
+
+            console.log("Editar registro:", this.idSelecionado)
+
+        })
+
+        // BOTÃO EXCLUIR
+        const botaoExcluir = this.conteudo.querySelector('[data-destino="excluir"]')
+
+        botaoExcluir.addEventListener("click", () => {
+
+            if (!this.idSelecionado) {
+                Mensagem.validacao("Selecione um usuário antes de excluir!")
+                return
+            }
+
+            this.excluir(this.tabelaSelecionada, () => this.usuarios())
+
+        })
+
+    }
+
+    async excluir(tabelaExcluir, atualizarPagina) {
+
+        if (!this.idSelecionado) {
+            Mensagem.validacao("Selecione um registro para excluir.")
+            return
+        }
+
+        const confirmar = await Mensagem.simNao(
+            `Deseja realmente excluir o registro ${this.idSelecionado}?`
+        )
+
+        if (!confirmar) {
+            return
+        }
+
+        try {
+
+            await this.service.excluir(tabelaExcluir, this.idSelecionado)
+
+            this.idSelecionado = null
+
+            Mensagem.ok("Registro excluído com sucesso!")
+
+            // atualiza a página de origianl
+            await atualizarPagina()
+
+        } catch (erro) {
+
+            console.error("Erro ao excluir:", erro)
+            Mensagem.erro("Não foi possível excluir o registro.")
+
+        }
+
     }
 
 
     //FORMULARIOS CADASTRO
 
-    formEquipe() {
+    async formEquipe() {
+
+        this.conteudo.innerHTML = `
+        <h2>Cadastrar Equipe</h2>
+
+        <form id="formCadastro">
+
+            <label for="nome">Nome:</label>
+            <input type="text" id="nome" name="nome" maxlength="15" required>
+
+            <label for="evento">Evento:</label>
+            <select id="evento" name="evento_id">
+                <option value="">Selecione um evento</option>
+            </select>
+
+            <button id="formEquipe" type="submit">Cadastrar</button>
+
+        </form>
+
+        <button type="button" data-pagina="voltar" data-destino="cadastros">
+            Voltar
+        </button>
+    `
+
+        this.combo.equipe()
+
+        const formulario = this.conteudo.querySelector("#formCadastro")
+
+        formulario.addEventListener("submit", async (evento) => {
+
+            evento.preventDefault()
+
+            const dados = Object.fromEntries(new FormData(formulario))
+
+            try {
+
+                await this.service.cadastrar(dados, "equipes")
+
+                Mensagem.ok("Equipe cadastrada com sucesso!")
+
+                formulario.reset()
+
+            } catch (erro) {
+
+                console.error("Erro ao cadastrar:", erro)
+                Mensagem.erro("Não foi possível cadastrar a equipe.")
+
+            }
+
+        })
+
+    }
+
+    formEquipeEditar(id) {
 
         this.conteudo.innerHTML = `
         <h2>Cadastrar Equipe</h2>
@@ -330,7 +1171,28 @@ class Paginas {
 
         <button type="button" data-pagina="voltar" data-destino="cadastros">Voltar</button>
     `
-        this.service.cadastrar("eventos")
+        const formulario = this.conteudo.querySelector("#formCadastro")
+
+        formulario.addEventListener("submit", async (evento) => {
+
+            evento.preventDefault()
+                const dados = Object.fromEntries(new FormData(formulario))
+            try {
+
+                await this.service.cadastrar(dados, "eventos")
+
+                Mensagem.ok("Evento cadastrado com sucesso!")
+
+                formulario.reset()
+
+            } catch (erro) {
+
+                console.error("Erro ao cadastrar:", erro)
+                Mensagem.erro("Não foi possível cadastrar o evento.")
+
+            }
+
+        })
 
     }
 
@@ -373,7 +1235,30 @@ class Paginas {
         `
 
         this.combo.funcionario()
-        this.service.cadastrar("funcionarios")
+
+        const formulario = this.conteudo.querySelector("#formCadastro")
+
+        formulario.addEventListener("submit", async (evento) => {
+
+            evento.preventDefault()
+                const dados = Object.fromEntries(new FormData(formulario))
+
+            try {
+
+                await this.service.cadastrar(dados,"funcionarios")
+
+                Mensagem.ok("Funcinário cadastrado com sucesso!")
+
+                formulario.reset()
+
+            } catch (erro) {
+
+                console.error("Erro ao cadastrar:", erro)
+                Mensagem.erro("Não foi possível cadastrar o funcionário.")
+
+            }
+
+        })
     }
 
     formIngresso() {
@@ -416,7 +1301,29 @@ class Paginas {
         `
 
         this.combo.ingresso()
-        this.service.cadastrar("ingressos")
+
+        const formulario = this.conteudo.querySelector("#formCadastro")
+
+        formulario.addEventListener("submit", async (evento) => {
+
+            evento.preventDefault()
+    const dados = Object.fromEntries(new FormData(formulario))
+            try {
+
+                await this.service.cadastrar(dados,"ingressos")
+
+                Mensagem.ok("Ingresso cadastrado com sucesso!")
+
+                formulario.reset()
+
+            } catch (erro) {
+
+                console.error("Erro ao cadastrar:", erro)
+                Mensagem.erro("Não foi possível cadastrar o ingresso.")
+
+            }
+
+        })
     }
 
     formParticipante() {
@@ -447,7 +1354,28 @@ class Paginas {
          <button type="button" data-pagina="voltar" data-destino="cadastros">Voltar</button>
         `
 
-        this.service.cadastrar("participantes")
+        const formulario = this.conteudo.querySelector("#formCadastro")
+
+        formulario.addEventListener("submit", async (evento) => {
+
+            evento.preventDefault()
+    const dados = Object.fromEntries(new FormData(formulario))
+            try {
+
+                await this.service.cadastrar(dados,"participantes")
+
+                Mensagem.ok("Participante cadastrado com sucesso!")
+
+                formulario.reset()
+
+            } catch (erro) {
+
+                console.error("Erro ao cadastrar:", erro)
+                Mensagem.erro("Não foi possível cadastrar o participante.")
+
+            }
+
+        })
     }
 
     formPatrocinador() {
@@ -478,7 +1406,29 @@ class Paginas {
          <button type="button" data-pagina="voltar" data-destino="cadastros">Voltar</button>
         `
 
-        this.service.cadastrar("patrocinadores")
+        const formulario = this.conteudo.querySelector("#formCadastro")
+
+        formulario.addEventListener("submit", async (evento) => {
+
+            evento.preventDefault()
+                const dados = Object.fromEntries(new FormData(formulario))
+
+            try {
+
+                await this.service.cadastrar(dados,"patrocinadores")
+
+                Mensagem.ok("Patrocinador cadastrado com sucesso!")
+
+                formulario.reset()
+
+            } catch (erro) {
+
+                console.error("Erro ao cadastrar:", erro)
+                Mensagem.erro("Não foi possível cadastrar o patrocinador.")
+
+            }
+
+        })
     }
 
     formUsuario() {
@@ -507,52 +1457,55 @@ class Paginas {
          <button type="button" data-pagina="usuarios" data-destino="usuarios">Voltar</button>
         `
 
-        this.service.cadastrar("usuarios")
+        const formulario = this.conteudo.querySelector("#formCadastro")
+
+        formulario.addEventListener("submit", async (evento) => {
+
+            evento.preventDefault()
+                const dados = Object.fromEntries(new FormData(formulario))
+
+            try {
+
+                await this.service.cadastrar(dados,"usuarios")
+
+                Mensagem.ok("Usuário cadastrado com sucesso!")
+
+                formulario.reset()
+
+            } catch (erro) {
+
+                console.error("Erro ao cadastrar:", erro)
+                Mensagem.erro("Não foi possível cadastrar o usuário.")
+
+            }
+
+        })
     }
 
     formPatrocinarEvento() {
 
         this.conteudo.innerHTML = `
-                <form id="formCadastro">
-                <input type="text" placeholder="Nome do Evento">
-                <input type="text" placeholder="CNPJ do patrocinador">
-                <input type="text" placeholder="Valor do patrocínio">
-                <button id="formPatrocinarEvento" type="submit">Patrocinar</button>
-                </form>
-                <button type="button" data-pagina="eventosPatrocinados" data-destino="eventosPatrocinados">Voltar</button>
-        `
+    <form id="formCadastro">
+        <input type="number" name="evento_id" id="evento_id" placeholder="ID do Evento" required>
 
-        this.combo.equipe()
-        this.service.cadastrar("eventospatrocinados")
+        <input type="text" name="patrocinador_cnpj" id="patrocinador_cnpj" placeholder="CNPJ do patrocinador" required>
 
-    }
+        <input type="number" step="0.01" name="valor" id="valor" placeholder="Valor do patrocínio" required>
 
-    //FORMULARIO EDICAO
-    
-    formEquipeEditar(id) {
+        <button id="formPatrocinarEvento" type="submit">Patrocinar</button>
+    </form>
 
-        this.conteudo.innerHTML = `
-        <h2>Cadastrar Equipe</h2>
+    <button type="button" data-pagina="eventosPatrocinados" data-destino="eventosPatrocinados">Voltar</button>
+`
+        try {
+            this.service.cadastrar("eventos_patrocinadores")
+            Mensagem.ok("Evento Patrocinado com sucesso.")
+        } catch (erro) {
+            console.log(erro)
+            Mensagem.erro("Não foi possível patrocinar esse evento.")
+        }
 
-        <form id="formCadastro">
-
-            <label for="nome">Nome:</label>
-            <input type="text" id="nome" name="nome" maxlength="15" required>
-
-            <label for="evento">Evento:</label>
-            <select id="evento" name="evento_id">
-                <option value="">Selecione um evento</option>
-            </select>
-
-            <button id="formEquipe" type="submit">Cadastrar</button>
-
-        </form>
-        <button type="button" data-pagina="voltar" data-destino="cadastros">Voltar</button>
-        `
-        this.combo.equipe()
-        this.service.editar("equipes")
     }
 }
-
 export default Paginas
 

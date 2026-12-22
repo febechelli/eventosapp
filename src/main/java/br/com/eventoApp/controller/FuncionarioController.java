@@ -75,5 +75,11 @@ public class FuncionarioController {
         List<FuncionarioCompletoDto> lista = funcionarioService.buscarTodosCompletoDto();
         return new ResponseEntity<>(lista, HttpStatus.OK);
     }
+    
+     @GetMapping("/buscar/{campo}/{valor}")
+    public ResponseEntity<List<FuncionarioCompletoDto>> buscarTodosCompletoDto(@PathVariable String campo, @PathVariable String valor) {
+        List<FuncionarioCompletoDto> lista = funcionarioService.buscarPorCampo(campo, valor);
+        return new ResponseEntity<>(lista, HttpStatus.OK);
+    }
 
 }

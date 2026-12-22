@@ -89,5 +89,31 @@ public class FuncionarioService {
 
         return lista;
     }
+    
+    public List<FuncionarioCompletoDto> buscarPorCampo(String campo, String valor) {
+
+    List<FuncionarioCompletoDto> lista;
+
+    switch (campo) {
+
+        case "id" -> {
+            lista = funcionarioRepo.buscarPorId(Long.valueOf(valor));
+        }
+
+        case "cpf" -> {
+            lista = funcionarioRepo.buscarPorCpf(valor);
+        }
+
+        default -> {
+            throw new RuntimeException("Campo de pesquisa inválido");
+        }
+    }
+
+    if (lista.isEmpty()) {
+        throw new RuntimeException("Nenhum funcionário encontrado");
+    }
+
+    return lista;
+}
 
 }

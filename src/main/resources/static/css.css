@@ -319,6 +319,19 @@ tbody tr:last-child td {
     border-bottom: none;
 }
 
+#tabelaListagem {
+    user-select: none;
+}
+
+#tabelaListagem tbody tr {
+    cursor: pointer;
+}
+
+#tabelaListagem tbody tr.selecionada {
+    background-color: #4a90e2;
+    color: white;
+}
+
 
 /* =====================================
    PAINEL DE GESTÃO DE INGRESSOS
@@ -507,6 +520,8 @@ footer p {
     #conteudo > button {
         width: 100%;
     }
+
+    
 }
 
 
@@ -523,4 +538,286 @@ footer p {
         transition: none !important;
         animation: none !important;
     }
+
+    
+}
+/* =====================================
+   FUNDO E SOBREPOSIÇÃO
+===================================== */
+
+.mensagemFundo {
+    position: fixed;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background: rgba(34, 55, 60, 0.35);
+
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+
+    z-index: 999999;
+
+    overflow: hidden;
+}
+
+
+/* =====================================
+   POPUP
+===================================== */
+
+.mensagemPopup {
+    position: relative;
+
+    width: 400px;
+    max-width: calc(100vw - 35px);
+
+    padding: 30px;
+
+    background: #ffffff;
+
+    border-radius: 14px;
+
+    text-align: center;
+
+    box-sizing: border-box;
+
+    animation: mensagemEntrada 0.25s ease;
+
+    box-shadow:
+        0 10px 35px rgba(44, 62, 70, 0.18);
+}
+
+
+/* =====================================
+   TEXTO
+===================================== */
+
+.mensagemPopup p {
+    color: #344e58;
+
+    font-size: 1rem;
+    font-weight: 500;
+
+    line-height: 1.6;
+
+    margin: 0 0 25px;
+}
+
+
+/* =====================================
+   VERDE - SUCESSO E CONFIRMAÇÃO
+===================================== */
+
+.mensagemPopup.verde {
+
+    border: 1px solid #527d79;
+
+    box-shadow:
+        0 0 0 2px rgba(82, 125, 121, 0.08),
+        0 0 16px rgba(82, 125, 121, 0.25),
+        0 10px 35px rgba(44, 62, 70, 0.15);
+}
+
+
+/* =====================================
+   AMARELO - VALIDAÇÃO
+===================================== */
+
+.mensagemPopup.amarelo {
+
+    border: 1px solid #c5a64b;
+
+    box-shadow:
+        0 0 0 2px rgba(197, 166, 75, 0.08),
+        0 0 16px rgba(197, 166, 75, 0.25),
+        0 10px 35px rgba(44, 62, 70, 0.15);
+}
+
+
+/* =====================================
+   VERMELHO - ERROS
+===================================== */
+
+.mensagemPopup.vermelho {
+
+    border: 1px solid #bd6565;
+
+    box-shadow:
+        0 0 0 2px rgba(189, 101, 101, 0.08),
+        0 0 16px rgba(189, 101, 101, 0.25),
+        0 10px 35px rgba(44, 62, 70, 0.15);
+}
+
+
+/* =====================================
+   ÁREA DOS BOTÕES
+===================================== */
+
+.mensagemBotoes {
+
+    display: flex;
+
+    justify-content: center;
+    align-items: center;
+
+    gap: 12px;
+
+    flex-wrap: wrap;
+}
+
+
+/* =====================================
+   BOTÕES GERAIS
+===================================== */
+
+.mensagemPopup .btnMensagem {
+
+    min-width: 105px;
+
+    padding: 10px 20px;
+
+    margin: 0;
+
+    border-radius: 7px;
+
+    font-size: 0.9rem;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition: 0.25s ease;
+}
+
+
+/* =====================================
+   BOTÕES VERDES
+===================================== */
+
+.mensagemPopup.verde .btnMensagem {
+
+    background: #527d79;
+
+    color: #ffffff;
+
+    border: 1px solid #527d79;
+}
+
+.mensagemPopup.verde .btnMensagem:hover {
+
+    background: #344e58;
+
+    border-color: #344e58;
+
+    box-shadow:
+        0 0 10px rgba(82, 125, 121, 0.35);
+
+    transform: translateY(-2px);
+}
+
+
+/* =====================================
+   BOTÕES AMARELOS
+===================================== */
+
+.mensagemPopup.amarelo .btnMensagem {
+
+    background: #c5a64b;
+
+    color: #ffffff;
+
+    border: 1px solid #c5a64b;
+}
+
+.mensagemPopup.amarelo .btnMensagem:hover {
+
+    background: #a98b35;
+
+    border-color: #a98b35;
+
+    box-shadow:
+        0 0 10px rgba(197, 166, 75, 0.35);
+
+    transform: translateY(-2px);
+}
+
+
+/* =====================================
+   BOTÕES VERMELHOS
+===================================== */
+
+.mensagemPopup.vermelho .btnMensagem {
+
+    background: #bd6565;
+
+    color: #ffffff;
+
+    border: 1px solid #bd6565;
+}
+
+.mensagemPopup.vermelho .btnMensagem:hover {
+
+    background: #9f4f4f;
+
+    border-color: #9f4f4f;
+
+    box-shadow:
+        0 0 10px rgba(189, 101, 101, 0.35);
+
+    transform: translateY(-2px);
+}
+
+
+/* =====================================
+   ANIMAÇÃO
+===================================== */
+
+@keyframes mensagemEntrada {
+
+    from {
+        opacity: 0;
+        transform: translateY(15px) scale(0.96);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+
+}
+
+
+/* =====================================
+   RESPONSIVIDADE
+===================================== */
+
+@media (max-width: 480px) {
+
+    .mensagemPopup {
+
+        width: calc(100vw - 35px);
+
+        padding: 24px 18px;
+
+    }
+
+    .mensagemPopup p {
+
+        font-size: 0.95rem;
+
+    }
+
+    .mensagemPopup .btnMensagem {
+
+        min-width: 90px;
+
+        padding: 10px 15px;
+
+    }
+
 }

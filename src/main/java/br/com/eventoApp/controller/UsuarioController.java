@@ -62,5 +62,11 @@ public class UsuarioController {
         Usuario novoObj = usuarioService.buscarId(id);
         return new ResponseEntity<>(novoObj, HttpStatus.OK);
     }
+    
+       @GetMapping("/buscar/{campo}/{valor}")
+    public ResponseEntity<List<Usuario>> buscarTodos(@PathVariable String campo, @PathVariable String valor) {
+        List<Usuario> lista = usuarioService.buscarPorCampo(campo, valor);
+        return new ResponseEntity<>(lista, HttpStatus.OK);
+    }
 
 }

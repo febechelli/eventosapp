@@ -79,4 +79,30 @@ public class EventoService {
         return lista;
     }
 
+    public List<EventoCompletoDto> buscarPorCampo(String campo, String valor) {
+
+        List<EventoCompletoDto> lista;
+
+        switch (campo) {
+
+            case "id" -> {
+                lista = eventoRepo.buscarPorId(Long.valueOf(valor));
+            }
+
+            case "local" -> {
+                lista = eventoRepo.buscarPorLocal(valor);
+            }
+
+            default -> {
+                throw new RuntimeException("Campo de pesquisa inválido");
+            }
+        }
+
+        if (lista.isEmpty()) {
+            throw new RuntimeException("Nenhum evento encontrado");
+        }
+
+        return lista;
+    }
+
 }

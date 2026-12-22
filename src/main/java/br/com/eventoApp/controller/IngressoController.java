@@ -41,7 +41,7 @@ public class IngressoController {
     }
 
     @PutMapping("/editar/{id}")
-    public ResponseEntity<Ingresso> editar(@Valid @RequestBody Ingresso ingresso, @PathVariable Long id) {
+    public ResponseEntity<Ingresso> editar(@Valid @RequestBody IngressoCompletoDto ingresso, @PathVariable Long id) {
         Ingresso novoObj = ingressoService.editar(ingresso, id);
         return new ResponseEntity<>(novoObj, HttpStatus.OK);
     }
@@ -66,17 +66,19 @@ public class IngressoController {
 
     @GetMapping("/buscar_todos_dto")
     public ResponseEntity<List<IngressoDto>> buscarTodosDto() {
-
         List<IngressoDto> lista = ingressoService.buscarTodosDto();
-
         return new ResponseEntity<>(lista, HttpStatus.OK);
     }
 
     @GetMapping("/buscar_todos_completo_dto")
     public ResponseEntity<List<IngressoCompletoDto>> buscarTodosCompletoDto() {
-
         List<IngressoCompletoDto> lista = ingressoService.buscarTodosCompletoDto();
-
+        return new ResponseEntity<>(lista, HttpStatus.OK);
+    }
+    
+      @GetMapping("/buscar/{campo}/{valor}")
+    public ResponseEntity<List<IngressoCompletoDto>> buscarPorCampo(@PathVariable String campo, @PathVariable String valor) {
+        List<IngressoCompletoDto> lista = ingressoService.buscarPorCampo(campo, valor);
         return new ResponseEntity<>(lista, HttpStatus.OK);
     }
 }

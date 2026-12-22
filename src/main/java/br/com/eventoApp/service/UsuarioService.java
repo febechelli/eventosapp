@@ -4,7 +4,6 @@
  */
 package br.com.eventoApp.service;
 
-
 import br.com.eventoApp.model.Usuario;
 import br.com.eventoApp.repository.UsuarioRepository;
 import java.util.List;
@@ -18,11 +17,10 @@ import org.springframework.stereotype.Service;
 @Service
 @RequiredArgsConstructor
 public class UsuarioService {
-    
-    
+
     private final UsuarioRepository usuarioRepo;
-    
-        public Usuario salvar(Usuario usuario) {
+
+    public Usuario salvar(Usuario usuario) {
         return usuarioRepo.save(usuario);
     }
 
@@ -47,5 +45,31 @@ public class UsuarioService {
         Usuario obj = usuarioRepo.findById(id).orElseThrow(() -> new RuntimeException("Usuário não encontrado"));
         return obj;
     }
-    
+
+    public List<Usuario> buscarPorCampo(String campo, String valor) {
+
+        List<Usuario> lista;
+
+        switch (campo) {
+
+            case "id" -> {
+                lista = usuarioRepo.buscarPorId(Long.valueOf(valor));
+            }
+
+            case "email" -> {
+                lista = usuarioRepo.buscarPorEmail(valor);
+            }
+
+            default -> {
+                throw new RuntimeException("Campo de pesquisa inválido");
+            }
+        }
+
+        if (lista.isEmpty()) {
+            throw new RuntimeException("Nenhum usuário encontrado");
+        }
+
+        return lista;
+    }
+
 }
