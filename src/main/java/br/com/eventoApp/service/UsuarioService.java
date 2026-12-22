@@ -72,4 +72,15 @@ public class UsuarioService {
         return lista;
     }
 
+    public Usuario login(String email, String senha) {
+
+    Usuario usuario = usuarioRepo.findByEmail(email)
+            .orElseThrow(() -> new RuntimeException("Usuário não encontrado."));
+
+    if (!usuario.getSenha().equals(senha)) {
+        throw new RuntimeException("Senha incorreta.");
+    }
+
+    return usuario;
+}
 }

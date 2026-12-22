@@ -1,10 +1,13 @@
-class Usuario{
-    constructor(id, nome, email, senha) {
-        this.id = id;
-        this.nome = nome;
-        this.email = email;
-        this.senha = senha;
+class Usuario {
+
+    constructor(id, email, tipo) {
+
+        this.id = id
+        this.email = email
+        this.tipo = tipo
+
     }
+
 }
 
 export default Usuario

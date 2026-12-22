@@ -45,7 +45,7 @@ class Req {
             body: JSON.stringify(obj)
 
         })
-
+ 
         if (!resposta.ok) {
 
             const erro = await resposta.text()
@@ -124,6 +124,31 @@ class Req {
 
         return await resposta.json()
     }
+
+    async buscarLogin(email, senha) {
+
+    const resposta = await fetch("http://localhost:8080/usuarios/login", {
+
+        method: "POST",
+
+        headers: {
+            "Content-Type": "application/json"
+        },
+
+        body: JSON.stringify({
+            email: email,
+            senha: senha
+        })
+
+    })
+
+    if (!resposta.ok) {
+        throw new Error("E-mail ou senha incorretos.")
+    }
+
+    return await resposta.json()
+
+}
 
 }
 

@@ -18,13 +18,17 @@ class Paginas {
 
     //ESTRUTURA
 
-    inicio() {
-        this.conteudo.innerHTML = `
+ inicio() {
+    this.conteudo.innerHTML = `
         <h2>Bem-vindo ao Sistema de Gerenciamento de Eventos</h2>
         <p>Este sistema permite gerenciar eventos, equipes, funcionários, ingressos, participantes e patrocinadores.</p>
         <p>Utilize o menu de navegação para acessar as diferentes funcionalidades do sistema.</p>
-        `
-    }
+    `
+
+    Mensagem.mensagem(
+        `Você está logado como: ${this.usuario.tipo} e pode ter funcionalidades limitadas.`
+    )
+}
 
     nav() {
 
@@ -36,7 +40,7 @@ class Paginas {
             <button type="button" data-pagina="eventosPatrocinados">Eventos Patrocinados</button>
             <button type="button" data-pagina="transferirIngressos">Transferir Ingressos</button>
             <button type="button" data-pagina="usuarios">Usuários</button>
-          
+          <button data-pagina="sair">Sair</button>
                     `
     }
 
@@ -51,7 +55,8 @@ class Paginas {
 
     //ACESSO AO SISTEMA
 
-    acesso() {
+    acesso(onLogin) {
+
         this.conteudo.innerHTML = `
         <h2>Acesso ao Sistema</h2>
 
@@ -65,8 +70,29 @@ class Paginas {
             <button type="submit">Entrar</button>
         </form>
     `
-    }
 
+        const form = document.querySelector("#formLogin")
+
+        form.addEventListener("submit", async (event) => {
+
+            event.preventDefault()
+
+            const email = document.getElementById("email").value
+            const senha = document.getElementById("senha").value
+
+            try {
+
+                await onLogin(email, senha)
+
+            } catch (erro) {
+
+                console.error(erro)
+                Mensagem.erro("Não foi possível realizar o login.")
+
+            }
+
+        })
+    }
 
     //NAVEGADOR
 
@@ -135,11 +161,6 @@ class Paginas {
             </article>
 
         </section>
-
-        <button type="button" data-pagina="voltar" data-destino="acesso">
-            Voltar
-        </button>
-
     `
 
         this.combo.equipe()
@@ -461,7 +482,7 @@ class Paginas {
         // BOTÃO EXCLUIR
 
         const botaoExcluir = document.querySelector('[data-destino="excluir"]')
-
+        botaoExcluir.disabled = this.usuario?.tipo?.trim().toUpperCase() !== "GERENTE"
         botaoExcluir.addEventListener("click", () => {
 
             if (!this.tabelaSelecionada) {
@@ -794,7 +815,7 @@ class Paginas {
         // BOTÃO EXCLUIR
 
         const botaoExcluir = document.querySelector('[data-destino="excluir"]')
-
+         botaoExcluir.disabled = this.usuario?.tipo?.trim().toUpperCase() !== "GERENTE"
         botaoExcluir.addEventListener("click", () => {
 
             if (!this.tabelaSelecionada) {
@@ -921,7 +942,7 @@ class Paginas {
 
         // BOTÃO EXCLUIR
         const botaoExcluir = this.conteudo.querySelector('[data-destino="excluir"]')
-
+         botaoExcluir.disabled = this.usuario?.tipo?.trim().toUpperCase() !== "GERENTE"
         botaoExcluir.addEventListener("click", () => {
 
             if (!this.idSelecionado) {
@@ -1135,7 +1156,7 @@ class Paginas {
 
         // BOTÃO EXCLUIR
         const botaoExcluir = this.conteudo.querySelector('[data-destino="excluir"]')
-
+         botaoExcluir.disabled = this.usuario?.tipo?.trim().toUpperCase() !== "GERENTE"
         botaoExcluir.addEventListener("click", () => {
 
             if (!this.idSelecionado) {
