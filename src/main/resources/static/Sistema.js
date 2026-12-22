@@ -46,39 +46,44 @@ class Sistema {
 
     }
 
-    sair() {
+sair() {
 
-        this.usuario = null
-        this.paginas.usuario = null
+    this.usuario = null
+    this.paginas.usuario = null
 
-        this.paginas.acesso(async (email, senha) => {
+    // Limpa menu, conteúdo principal e rodapé
+    document.querySelector("nav").innerHTML = ""
+    document.querySelector("footer").innerHTML = ""
 
-            try {
+    this.paginas.acesso(async (email, senha) => {
 
-                const dados = await this.req.buscarLogin(email, senha)
+        try {
 
-                this.usuario = new Usuario(
-                    dados.id,
-                    dados.email,
-                    dados.tipo
-                )
+            const dados = await this.req.buscarLogin(email, senha)
 
-                this.paginas.usuario = this.usuario
+            this.usuario = new Usuario(
+                dados.id,
+                dados.email,
+                dados.tipo
+            )
 
-                Mensagem.ok("Login realizado com sucesso.")
+            this.paginas.usuario = this.usuario
 
-                this.montarSistema()
+            Mensagem.ok("Login realizado com sucesso.")
 
-            } catch (erro) {
+            this.montarSistema()
 
-                console.error(erro)
-                Mensagem.erro("E-mail ou senha incorretos.")
+        } catch (erro) {
 
-            }
+            console.error(erro)
+            Mensagem.erro("E-mail ou senha incorretos.")
 
-        })
+        }
 
-    }
+    })
+}
+
+    
 
     montarSistema() {
 
