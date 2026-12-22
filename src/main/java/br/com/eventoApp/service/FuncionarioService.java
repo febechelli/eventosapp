@@ -115,5 +115,29 @@ public class FuncionarioService {
 
     return lista;
 }
+    
+    public FuncionarioCompletoDto buscarIdCompletoDto(Long id) {
+
+    return funcionarioRepo.buscarIdCompletoDto(id)
+            .orElseThrow(() -> new RuntimeException("Funcionário não encontrado"));
+}
+    
+    public FuncionarioDto buscarIdDto(Long id) {
+
+    Funcionario funcionario = funcionarioRepo.findById(id)
+            .orElseThrow(() -> new RuntimeException("Funcionário não encontrado"));
+
+    return new FuncionarioDto(
+            funcionario.getNome(),
+            funcionario.getEmail(),
+            funcionario.getTelefone(),
+            funcionario.getCpf(),
+            funcionario.getNascimento(),
+            funcionario.getSetor(),
+            funcionario.getEquipe() != null
+                    ? funcionario.getEquipe().getId()
+                    : null
+    );
+}
 
 }

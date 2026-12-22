@@ -64,8 +64,8 @@ public class ParticipanteService {
 
         return lista;
     }
-    
-       public List<ParticipanteCompletoDto> buscarPorCampo(String campo, String valor) {
+
+    public List<ParticipanteCompletoDto> buscarPorCampo(String campo, String valor) {
 
         List<ParticipanteCompletoDto> lista;
 
@@ -89,5 +89,23 @@ public class ParticipanteService {
         }
 
         return lista;
+    }
+
+    public ParticipanteDto buscarIdDto(Long id) {
+
+        Participante participante = participanteRepo.findById(id)
+                .orElseThrow(() -> new RuntimeException("Participante não encontrado"));
+
+        return new ParticipanteDto(
+                participante.getId(),
+                participante.getNome(),
+                participante.getCpf()
+        );
+    }
+
+    public ParticipanteCompletoDto buscarIdCompletoDto(Long id) {
+
+        return participanteRepo.buscarIdCompletoDto(id)
+                .orElseThrow(() -> new RuntimeException("Participante não encontrado"));
     }
 }

@@ -59,9 +59,11 @@ public class FuncionarioController {
     }
 
     @GetMapping("/buscar_id/{id}")
-    public ResponseEntity<Funcionario> buscarId(@PathVariable Long id) {
-        Funcionario novoObj = funcionarioService.buscarId(id);
-        return new ResponseEntity<>(novoObj, HttpStatus.OK);
+    public ResponseEntity<FuncionarioDto> buscarId(@PathVariable Long id) {
+
+        FuncionarioDto funcionario = funcionarioService.buscarIdDto(id);
+
+        return ResponseEntity.ok(funcionario);
     }
 
     @GetMapping("/buscar_todos_dto")
@@ -75,11 +77,21 @@ public class FuncionarioController {
         List<FuncionarioCompletoDto> lista = funcionarioService.buscarTodosCompletoDto();
         return new ResponseEntity<>(lista, HttpStatus.OK);
     }
-    
-     @GetMapping("/buscar/{campo}/{valor}")
+
+    @GetMapping("/buscar/{campo}/{valor}")
     public ResponseEntity<List<FuncionarioCompletoDto>> buscarTodosCompletoDto(@PathVariable String campo, @PathVariable String valor) {
         List<FuncionarioCompletoDto> lista = funcionarioService.buscarPorCampo(campo, valor);
         return new ResponseEntity<>(lista, HttpStatus.OK);
+    }
+
+    @GetMapping("/buscar_id_completo_dto/{id}")
+    public ResponseEntity<FuncionarioCompletoDto> buscarIdCompletoDto(
+            @PathVariable Long id) {
+
+        FuncionarioCompletoDto funcionario
+                = funcionarioService.buscarIdCompletoDto(id);
+
+        return ResponseEntity.ok(funcionario);
     }
 
 }

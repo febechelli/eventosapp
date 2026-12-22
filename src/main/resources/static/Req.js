@@ -30,7 +30,6 @@ class Req {
         return resposta.status === 204
     }
 
-
     async editar(obj, id, tabela) {
 
         console.log("REQ RECEBEU:", obj, id, tabela)
@@ -48,12 +47,22 @@ class Req {
         })
 
         if (!resposta.ok) {
+
+            const erro = await resposta.text()
+
+            console.error("Erro retornado pelo Spring:", erro)
+
             throw new Error("Erro ao editar: " + resposta.status)
+
+        }
+
+        if (resposta.status === 204) {
+            return true
         }
 
         return await resposta.json()
-    }
 
+    }
 
     async excluir(id, tabela) {
 
@@ -83,7 +92,7 @@ class Req {
 
     async buscarId(id, tabela) {
 
-        const resposta = await fetch(`${this.url}/${tabela}/buscar_todos_id/${id}`)
+        const resposta = await fetch(`${this.url}/${tabela}/buscar_id/${id}`)
 
         if (!resposta.ok) {
             throw new Error("Erro ao buscar ID: " + resposta.status)
@@ -98,6 +107,19 @@ class Req {
 
         if (!resposta.ok) {
             throw new Error("Erro ao buscar por campo: " + resposta.status)
+        }
+
+        return await resposta.json()
+    }
+
+    async buscarIdCompletoDto(id, tabela) {
+
+        const resposta = await fetch(
+            `${this.url}/${tabela}/buscar_id_completo_dto/${id}`
+        )
+
+        if (!resposta.ok) {
+            throw new Error(`Erro ao buscar ID completo: ${resposta.status}`)
         }
 
         return await resposta.json()

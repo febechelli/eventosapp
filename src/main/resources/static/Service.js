@@ -22,37 +22,27 @@ async cadastrar(dados, tabela) {
 
     }
 
-}
-    
+} 
 
-    editar(tabela) {
+async editar(dados, id, tabela) {
 
-        const formularioEditar = document.querySelector("#formEditar")
+    try {
 
-        formularioEditar.addEventListener("submit", async (evento) => {
+        const resultado = await this.req.editar(dados, id, tabela)
 
-            evento.preventDefault()
+        console.log("EDITADO")
 
-            const dados = Object.fromEntries(new FormData(formularioEditar))
-            const id = dados.id_ingresso
+        return resultado
 
+    } catch (erro) {
 
+        console.error("Erro no Service ao editar:", erro)
 
-            console.log("DADOS:", dados)
-            console.log("ID:", id)
-            console.log("TABELA:", tabela)
+        throw erro
 
-
-
-            const resultado = await this.req.editar(dados, id, tabela)
-
-            formularioEditar.reset()
-
-            console.log("EDITADO")
-
-            return Mensagem.ok(resultado)
-        })
     }
+
+}
 
     async excluir(tabela, id) {
 

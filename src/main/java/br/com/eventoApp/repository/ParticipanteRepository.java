@@ -11,6 +11,7 @@ import java.util.List;
 import java.util.Optional;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 
 /**
@@ -72,5 +73,19 @@ public interface ParticipanteRepository extends JpaRepository<Participante, Long
     WHERE p.cpf = :cpf
 """)
     List<ParticipanteCompletoDto> buscarPorCpf(String cpf);
+    
+    @Query("""
+    SELECT new br.com.eventoApp.dto.ParticipanteCompletoDto(
+        p.id,
+        p.nome,
+        p.email,
+        p.telefone,
+        p.cpf,
+        p.nascimento
+    )
+    FROM Participante p
+    WHERE p.id = :id
+""")
+Optional<ParticipanteCompletoDto> buscarIdCompletoDto(@Param("id") Long id);
 
 }

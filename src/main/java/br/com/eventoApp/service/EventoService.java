@@ -104,5 +104,11 @@ public class EventoService {
 
         return lista;
     }
+    
+    public EventoCompletoDto buscarIdCompletoDto(Long id) {
+
+    return eventoRepo.buscarIdCompletoDto(id)
+            .orElseThrow(() -> new RuntimeException("Evento não encontrado"));
+}
 
 }

@@ -8,8 +8,10 @@ import br.com.eventoApp.dto.EventoCompletoDto;
 import br.com.eventoApp.dto.EventoDto;
 import br.com.eventoApp.model.Evento;
 import java.util.List;
+import java.util.Optional;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 
 /**
@@ -68,5 +70,19 @@ public interface EventoRepository extends JpaRepository<Evento, Long> {
     WHERE LOWER(e.local) LIKE LOWER(CONCAT('%', :local, '%'))
 """)
     List<EventoCompletoDto> buscarPorLocal(String local);
+
+    @Query("""
+    SELECT new br.com.eventoApp.dto.EventoCompletoDto(
+        e.id,
+        e.nome,
+        e.descricao,
+        e.local,
+        e.capacidade,
+        e.data
+    )
+    FROM Evento e
+    WHERE e.id = :id
+""")
+    Optional<EventoCompletoDto> buscarIdCompletoDto(@Param("id") Long id);
 
 }

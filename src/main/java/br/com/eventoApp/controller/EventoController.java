@@ -63,9 +63,15 @@ public class EventoController {
     }
 
     @GetMapping("/buscar_id/{id}")
-    public ResponseEntity<Evento> buscarId(@PathVariable Long id) {
-        Evento novoObj = eventoService.buscarId(id);
-        return new ResponseEntity<>(novoObj, HttpStatus.OK);
+    public ResponseEntity<EventoDto> buscarId(@PathVariable Long id) {
+        Evento evento = eventoService.buscarId(id);
+
+        EventoDto dto = new EventoDto(
+                evento.getId(),
+                evento.getNome()
+        );
+
+        return ResponseEntity.ok(dto);
     }
 
     @GetMapping("/buscar_todos_dto")
@@ -78,6 +84,15 @@ public class EventoController {
     public ResponseEntity<List<EventoCompletoDto>> buscarTodosCompletoDto() {
         List<EventoCompletoDto> lista = eventoService.buscarTodosCompletoDto();
         return new ResponseEntity<>(lista, HttpStatus.OK);
+    }
+
+    @GetMapping("/buscar_id_completo_dto/{id}")
+    public ResponseEntity<EventoCompletoDto> buscarIdCompletoDto(
+            @PathVariable Long id) {
+
+        EventoCompletoDto evento = eventoService.buscarIdCompletoDto(id);
+
+        return ResponseEntity.ok(evento);
     }
 
     @GetMapping("/buscar/{campo}/{valor}")

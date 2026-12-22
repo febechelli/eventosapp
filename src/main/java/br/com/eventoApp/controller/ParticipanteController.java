@@ -59,9 +59,9 @@ public class ParticipanteController {
     }
 
     @GetMapping("/buscar_id/{id}")
-    public ResponseEntity<Participante> buscarId(@PathVariable Long id) {
-        Participante novoObj = participanteService.buscarId(id);
-        return new ResponseEntity<>(novoObj, HttpStatus.OK);
+    public ResponseEntity<ParticipanteDto> buscarId(@PathVariable Long id) {
+        ParticipanteDto participante = participanteService.buscarIdDto(id);
+        return ResponseEntity.ok(participante);
     }
 
     @GetMapping("/buscar_todos_dto")
@@ -75,10 +75,18 @@ public class ParticipanteController {
         List<ParticipanteCompletoDto> lista = participanteService.buscarTodosCompletoDto();
         return new ResponseEntity<>(lista, HttpStatus.OK);
     }
-    
-     @GetMapping("/buscar/{campo}/{valor}")
+
+    @GetMapping("/buscar/{campo}/{valor}")
     public ResponseEntity<List<ParticipanteCompletoDto>> buscarPorCampo(@PathVariable String campo, @PathVariable String valor) {
         List<ParticipanteCompletoDto> lista = participanteService.buscarPorCampo(campo, valor);
         return new ResponseEntity<>(lista, HttpStatus.OK);
+    }
+
+    @GetMapping("/buscar_id_completo_dto/{id}")
+    public ResponseEntity<ParticipanteCompletoDto> buscarIdCompletoDto(
+            @PathVariable Long id) {
+        ParticipanteCompletoDto participante
+                = participanteService.buscarIdCompletoDto(id);
+        return ResponseEntity.ok(participante);
     }
 }
